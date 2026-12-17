@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>맹자집주 권3 제2장 암송</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@500;700&display=swap">
+<style>
+/* VOICE everyday study tool: calm and exact, nothing loud
+   IDEA a 현토본 강독 노트: 朱書로 단 토, 형광펜으로 표시한 막힌 곳, 공책 여백선
+   PICTURE the live study card under the six-step track; the 대본 view mirrors Heuristic Process
+   COLOUR white paper and ink, 쪽빛 for the voice and controls, 朱 for 현토, yellow and pink highlighters for More and Most
+   TYPE Noto Serif KR for 독음·원문, IBM Plex Sans KR for controls
+   LAYOUT one 980px column of tabs, track, card, controls; on a phone the controls stick to the bottom */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f131c);
+--ink:light-dark(#16181e,#e9ebf1);
+--mute:light-dark(#596072,#a7adbc);
+--line:light-dark(#e1e4ed,#283044);
+--soft:light-dark(#f4f6fb,#171d2a);
+--card:light-dark(#ffffff,#141a26);
+--ind:light-dark(#2944a6,#93a9ff);
+--ind-soft:light-dark(#e6ecfd,#22305a);
+--on-ind:light-dark(#ffffff,#0b1020);
+--ver:light-dark(#c3341a,#ff8f73);
+--ver-soft:light-dark(#fdeee9,#3a201b);
+--on-ver:light-dark(#ffffff,#1d0b06);
+--margin:light-dark(#f1b4a7,#5d2c25);
+--more:light-dark(#ffe45c,#6e5f10);
+--more-ink:light-dark(#2b2500,#fff4bf);
+--most:light-dark(#ffa6ca,#7a2a4d);
+--most-ink:light-dark(#3d0c22,#ffe1ee);
+--bar:light-dark(#dde1ea,#2b3448);
+--serif:'Noto Serif KR','Nanum Myeongjo','AppleMyungjo','Noto Serif CJK KR','Noto Serif TC',serif;
+--sans:'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip;-webkit-text-size-adjust:100%}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--ind) 60%,transparent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px 40px}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 20px;padding:22px 0 10px}
+h1{font:700 clamp(26px,4.6vw,38px)/1.08 var(--serif);letter-spacing:-.02em;margin:0;text-wrap:balance}
+.sub{color:var(--mute);font-size:14px;margin-top:6px}
+.nw{white-space:nowrap}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:7px;min-height:40px;border:1px solid var(--line);border-radius:999px;padding:0 14px;font-size:14px;color:var(--mute);background:var(--soft);white-space:nowrap}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--mute)}
+.pill.on i{background:var(--ind)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.seg button{border:0;background:none;padding:0 13px;min-height:40px;font-size:14px;white-space:nowrap}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--ind);color:var(--on-ind)}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin:4px 0 18px;overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:none;border:0;background:none;padding:10px 14px;min-height:46px;font-size:15px;font-weight:500;color:var(--mute);border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ind)}
+.tabs .n{display:inline-block;min-width:22px;padding:0 6px;margin-left:6px;border-radius:999px;font-size:13px;line-height:21px;text-align:center;background:var(--soft);color:var(--mute)}
+.tabs .n.more{background:var(--more);color:var(--more-ink)}
+.tabs .n.most{background:var(--most);color:var(--most-ink)}
+.setup{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(15em,100%),1fr));margin-bottom:14px}
+.mode{border:1.5px solid var(--line);border-radius:14px;padding:13px 16px;background:var(--card);text-align:left;display:grid;gap:3px}
+.mode[aria-pressed=true]{border-color:var(--ind);box-shadow:inset 0 0 0 1px var(--ind)}
+.mode b{font-size:17px}
+.mode span{color:var(--mute);font-size:14px}
+.opts{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-bottom:16px}
+.opts label{display:inline-flex;align-items:center;gap:8px;font-size:15px}
+select{min-height:44px;font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:0 8px}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--ind)}
+.runh{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between;margin-bottom:10px;font-size:15px}
+.runh b{font-weight:600}
+.runh .mute{color:var(--mute)}
+.track{list-style:none;margin:0 0 12px;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.track button{width:100%;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:7px 3px;display:grid;justify-items:center;gap:3px;min-height:62px}
+.track b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;font-size:14px;border:1.5px solid currentColor}
+.track .k{font-size:13px;line-height:1.2;text-align:center;color:var(--ink);word-break:keep-all}
+.track .tts b{color:var(--ind)}
+.track .me b{color:var(--ver)}
+.track .cur.tts{background:var(--ind);border-color:var(--ind)}
+.track .cur.me{background:var(--ver);border-color:var(--ver)}
+:root .track .cur.tts b,:root .track .cur.tts .k{color:var(--on-ind)}
+:root .track .cur.me b,:root .track .cur.me .k{color:var(--on-ver)}
+.track .past{background:var(--soft)}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px 18px 34px}
+.card::before{content:"";position:absolute;left:17px;top:14px;bottom:14px;width:2px;border-radius:2px;background:var(--margin)}
+.ch{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin-bottom:6px}
+.sid{font-weight:600;color:var(--ind);white-space:nowrap}
+.stt{font:700 17px/1.3 var(--serif)}
+.ch .pos{color:var(--mute);font-size:14px;white-space:nowrap}
+.ch .sp{flex:1}
+.mini{border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:36px;padding:0 12px;font-size:14px}
+.mini[aria-pressed=true]{background:var(--ind-soft);border-color:var(--ind);color:var(--ind)}
+.mini:disabled{opacity:.4}
+.txt{font:500 clamp(21px,3.3vw,27px)/2.05 var(--serif);word-break:keep-all;overflow-wrap:anywhere;margin:0}
+.txt+.txt{margin-top:6px}
+.u-sec{font:600 15px/1.4 var(--sans);margin:18px 0 2px;display:flex;gap:8px;align-items:baseline}
+.u-sec:first-child{margin-top:0}
+.u-sec .stt{font-size:16px}
+.ph{border-radius:6px;padding:1px 3px;margin-right:.12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.to{color:var(--ver)}
+.ph.more{background:linear-gradient(transparent 56%,var(--more) 56%,var(--more) 92%,transparent 92%)}
+.ph.most{background:linear-gradient(transparent 50%,var(--most) 50%,var(--most) 94%,transparent 94%)}
+.ph.cur{background:var(--ind-soft);box-shadow:inset 0 -3px 0 var(--ind)}
+.ph.tgt{outline:2px solid color-mix(in srgb,var(--ver) 55%,transparent);outline-offset:1px}
+.ph.cue,.ph.dim{color:var(--mute)}
+.ph.cue .to,.ph.dim .to{color:color-mix(in srgb,var(--ver) 60%,var(--mute))}
+button.ph{font:inherit;border:0;color:inherit;background:none;text-align:left;cursor:pointer;display:inline}
+button.ph.chk{box-shadow:inset 0 -2px 0 color-mix(in srgb,var(--mute) 45%,transparent)}
+button.ph.stuck{background:var(--ver-soft);box-shadow:inset 0 -3px 0 var(--ver)}
+.bd{display:inline-block;vertical-align:middle;margin-left:6px;padding:0 8px;border-radius:999px;font:500 13px/22px var(--sans);background:var(--ver);color:var(--on-ver)}
+.bd.o{background:var(--soft);color:var(--mute);border:1px solid var(--line)}
+.won{font:500 clamp(17px,2.4vw,20px)/1.9 var(--serif);color:var(--mute);margin:2px 0 0}
+.won .to{color:var(--ver)}
+.note{font-size:15px;line-height:1.7;color:var(--mute);border-top:1px dashed var(--line);margin-top:10px;padding-top:8px}
+.note b{color:var(--ink);font-weight:600}
+.bar{display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px;vertical-align:middle;margin:5px .45em 5px 0;min-height:36px;width:calc(var(--w) * 1.42em);max-width:100%;border:0;border-radius:8px;background:var(--bar);padding:5px 10px;text-align:left;font:500 15px/1.5 var(--sans);color:var(--ink)}
+.bar.open{width:auto;min-width:min(calc(var(--w) * 1.42em),100%);background:var(--ver-soft);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ver) 50%,transparent)}
+.bar .hv{display:block}
+.bar .hv em{font-style:normal;font-size:13px;color:var(--ver);margin-right:8px;font-family:var(--sans);font-weight:600}
+.bar .ser{font:500 19px/1.6 var(--serif)}
+.bar .hn{font-size:13px;color:var(--mute)}
+.cuebtn{display:inline-flex;align-items:center;gap:8px;min-height:40px;margin:4px .45em 4px 0;padding:0 14px;border-radius:999px;border:1.5px dashed var(--ind);background:var(--ind-soft);color:var(--ind);font:500 15px var(--sans);vertical-align:middle;white-space:nowrap}
+.cuebtn svg{width:20px;height:20px;flex:none}
+.ctrl{position:sticky;bottom:0;z-index:5;margin-top:12px;padding:10px 0 12px;background:linear-gradient(to bottom,color-mix(in srgb,var(--bg) 0%,transparent),var(--bg) 16px)}
+.ins{font-size:15px;line-height:1.55;margin:0 0 10px;padding:10px 14px;border-radius:12px;background:var(--soft)}
+.ins b{color:var(--ind)}
+.ins.me b{color:var(--ver)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row .sp{flex:1}
+.row>.btn:last-child{margin-left:auto}
+.tg{display:inline-flex;gap:6px;margin-left:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:15px;font-weight:500;white-space:nowrap}
+.btn.pri{background:var(--ind);border-color:var(--ind);color:var(--on-ind)}
+.btn.ver{background:var(--ver);border-color:var(--ver);color:var(--on-ver)}
+.btn.ghost{border-color:transparent;background:none;color:var(--mute)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn svg{width:18px;height:18px;flex:none}
+.prog{height:6px;border-radius:6px;background:var(--soft);overflow:hidden;margin-top:10px}
+.prog i{display:block;height:100%;width:0;background:var(--ver)}
+.tleft{font-variant-numeric:tabular-nums;color:var(--mute);font-size:14px;white-space:nowrap}
+.sum{display:grid;gap:12px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:10px}
+.fig1{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card)}
+.fig1 b{display:block;font:700 clamp(26px,4vw,34px)/1.1 var(--serif)}
+.fig1 span{color:var(--mute);font-size:14px}
+.fig1.more{background:var(--more);color:var(--more-ink);border-color:transparent}
+.fig1.most{background:var(--most);color:var(--most-ink);border-color:transparent}
+.fig1.more span,.fig1.most span{color:inherit;opacity:.8}
+.lead{font-size:15px;color:var(--mute);margin:0 0 14px;line-height:1.65}
+.list{display:grid;gap:10px}
+.item{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+.item .ctx{font:500 20px/1.85 var(--serif);word-break:keep-all;overflow-wrap:anywhere}
+.item .mean{font-size:14px;color:var(--mute)}
+.item .meta{font-size:14px;color:var(--mute)}
+.item .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.empty{border:1.5px dashed var(--line);border-radius:14px;padding:22px;color:var(--mute);text-align:center;line-height:1.7}
+details.ok{margin-top:18px}
+details.ok summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:500}
+.sctool{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 10px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sc h3{font:700 18px/1.35 var(--serif);margin:22px 0 4px;display:flex;gap:10px;align-items:baseline}
+.sc-s{display:block;width:100%;text-align:left;border:0;background:none;padding:6px 10px 6px 12px;border-radius:12px;font:500 clamp(20px,3vw,24px)/2 var(--serif);word-break:keep-all;overflow-wrap:anywhere;border-left:3px solid transparent}
+.sc-s:hover{background:var(--soft)}
+.sc-s.playing{background:var(--ind-soft);border-left-color:var(--ind)}
+.sc-s .won{font-size:17px}
+.sc-s .note{font-family:var(--sans)}
+.hide .sc-s .ph,.hide .sc-s .ph .to{color:transparent;background:var(--bar)}
+.hide .sc-s .ph{border-radius:6px;user-select:none}
+.hide .sc-s .won,.hide .sc-s .note{display:none}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:6px}
+.map button{min-height:54px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:14px;display:grid;place-items:center;line-height:1.25;padding:4px}
+.map button small{font-size:13px;color:var(--mute)}
+.map .l1{background:var(--more);color:var(--more-ink);border-color:transparent}
+.map .l2{background:var(--most);color:var(--most-ink);border-color:transparent}
+.map .l1 small,.map .l2 small{color:inherit}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th,.tbl td{padding:8px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tbl th{font-weight:500;color:var(--mute);font-size:14px}
+.tbl .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+h2{font:700 22px/1.25 var(--serif);margin:28px 0 10px}
+h2:first-child{margin-top:0}
+.set{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(15em,1fr))}
+.set label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.set label.inl{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:15px;min-height:44px}
+.sync{font-size:14px;color:var(--mute)}
+.vhelp{border:1.5px solid var(--ind);background:var(--ind-soft);border-radius:14px;padding:14px 16px;margin:4px 0 12px;line-height:1.65;font-size:15px}
+.vhelp b{font-weight:600}
+.vhelp ol{margin:6px 0 10px;padding-left:22px}
+.vhelp li{margin:2px 0}
+.vhelp .row{margin-top:8px}
+.warn{border:1.5px solid var(--ver);background:var(--ver-soft);border-radius:12px;padding:10px 14px;margin:0 0 10px;font-size:15px;line-height:1.6}
+a.btn{text-decoration:none;color:inherit}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:30;max-width:min(92vw,520px);padding:10px 16px;border-radius:12px;background:var(--ink);color:var(--bg);font-size:15px;box-shadow:0 6px 20px rgba(0,0,0,.18);opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+.dlg{position:fixed;inset:0;z-index:40;background:rgba(10,12,20,.45);display:grid;place-items:center;padding:16px}
+.dlg[hidden]{display:none}
+.dlg .box{background:var(--card);border-radius:16px;padding:20px;max-width:420px;width:100%;border:1px solid var(--line)}
+.dlg p{margin:0 0 16px;line-height:1.65}
+.track.j3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.jcue{padding-bottom:8px;margin-bottom:4px;border-bottom:1px dashed var(--line)}
+.jlab{font:500 14px/1.4 var(--sans);color:var(--mute);margin:10px 0 4px}
+.jcue .jlab{margin-top:0}
+.lpbar{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:14px;color:var(--mute)}
+.lpbar #lpinfo{flex:1 1 16em;line-height:1.5}
+.lpbar #lpinfo b{color:var(--ink);font-weight:600}
+.mini.pri{background:var(--ind);border-color:var(--ind);color:var(--on-ind)}
+#sc .ph.lsel{background:color-mix(in srgb,var(--ind) 14%,transparent);box-shadow:inset 0 -2px 0 color-mix(in srgb,var(--ind) 55%,transparent)}
+#sc .ph.la{outline:2px dashed var(--ind);outline-offset:1px}
+#sc .ph.lcur{background:var(--ind-soft);box-shadow:inset 0 -3px 0 var(--ind)}
+.sc.uph .sc-s .ph{box-shadow:inset 0 -1px 0 color-mix(in srgb,var(--mute) 45%,transparent)}
+.sc.uph .sc-s .ph.cur{box-shadow:inset 0 -3px 0 var(--ind)}
+[hidden]{display:none!important}
+@media (max-width:600px){
+.setup{grid-template-columns:minmax(0,1fr)}
+.card{padding:14px 12px 16px 26px}
+.card::before{left:12px}
+.track{gap:4px}
+.track button{min-height:58px;padding:6px 2px}
+.track .k{font-size:13px}
+.item{grid-template-columns:minmax(0,1fr)}
+.item .acts{justify-content:flex-start}
+.btn{padding:0 13px}
+.tbl{font-size:14px}
+}
+@media (prefers-reduced-motion:no-preference){.ph{transition:background-color .2s,box-shadow .2s}.prog i{transition:width .2s linear}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div><h1>맹자집주 권3 제2장 암송</h1><div class="sub"><span class="nw">孟子集註 公孫丑章句上</span> · <span class="nw">구술용 본문 독음 241–249쪽</span> · <span class="nw">2-1~2-28</span> · <span class="nw" id="cnt"></span></div></div>
+<div class="tools">
+<button class="pill" id="vpill" type="button" aria-label="소리 확인"><i></i><span>음성 확인 중</span></button>
+<div class="seg" id="rate" role="group" aria-label="읽기 속도"><button type="button" data-r="0.8">0.8배</button><button type="button" data-r="1">보통</button><button type="button" data-r="1.2">1.2배</button></div>
+</div>
+</header>
+<div class="vhelp" id="vhelp" hidden></div>
+<nav class="tabs" role="tablist">
+<button role="tab" data-tab="learn" id="t-learn">학습</button>
+<button role="tab" data-tab="more" id="t-more">More<span class="n more" id="n-more">0</span></button>
+<button role="tab" data-tab="most" id="t-most">Most<span class="n most" id="n-most">0</span></button>
+<button role="tab" data-tab="script" id="t-script">대본</button>
+<button role="tab" data-tab="log" id="t-log">기록</button>
+</nav>
+<main>
+<section id="v-learn" role="tabpanel">
+<div id="notice"></div>
+<div id="setup">
+<div class="setup">
+<button class="mode" type="button" data-mode="sent"><b>문장마다</b><span>한 문장씩 6단계를 마치고 다음 문장으로 넘어갑니다.</span></button>
+<button class="mode" type="button" data-mode="full"><b>전체 구술</b><span>고른 범위를 처음부터 끝까지 이어서 6단계로 진행합니다.</span></button>
+<button class="mode" type="button" data-mode="jump"><b>건너뛰기 구술</b><span>음성이 몇 문장을 건너뛰어 한 문장을 읽으면, 그다음 문장부터 이어서 외웁니다.</span></button>
+</div>
+<div class="opts">
+<label>범위 <select id="ra" aria-label="시작 절"></select></label>
+<label>~ <select id="rb" aria-label="끝 절"></select></label>
+<button class="mini" type="button" id="rall">전체</button>
+<span class="sync" id="rinfo"></span>
+</div>
+<div class="opts" id="jopts" hidden>
+<label>건너뛰기 폭 <select id="jm" aria-label="건너뛰기 폭"><option value="0">무작위 (n+4~n+8)</option><option value="4">n+4</option><option value="5">n+5</option><option value="6">n+6</option><option value="7">n+7</option><option value="8">n+8</option></select></label>
+<label>이어 외울 문장 <select id="jk" aria-label="이어 외울 문장 수"><option value="1">1문장</option><option value="2">2문장</option><option value="3">3문장</option></select></label>
+</div>
+</div>
+<div id="runh" class="runh" hidden></div>
+<ol class="track" id="track"></ol>
+<div class="card" id="card"></div>
+<div class="ctrl" id="ctrl"></div>
+</section>
+<section id="v-more" role="tabpanel" hidden></section>
+<section id="v-most" role="tabpanel" hidden></section>
+<section id="v-script" role="tabpanel" hidden>
+<div class="sctool">
+<button class="btn pri" type="button" id="sc-all"></button>
+<label class="sync">시작 <select id="sc-from" aria-label="듣기 시작 절"></select></label>
+<div class="seg" id="sc-unit" role="group" aria-label="누르면 들을 단위"><button type="button" data-u="sent">문장</button><button type="button" data-u="ph">구절</button></div>
+<button class="mini" type="button" id="sc-hide" aria-pressed="false">대본 가리기</button>
+<button class="mini" type="button" id="sc-won" aria-pressed="false">원문</button>
+<button class="mini" type="button" id="sc-hs" aria-pressed="false">해석</button>
+<button class="mini" type="button" id="sc-loop" aria-pressed="false">구간 반복</button>
+<div class="lpbar" id="lpbar" hidden><span id="lpinfo"></span><label class="sync">횟수 <select id="lpn" aria-label="반복 횟수"><option value="0">계속</option><option value="2">2회</option><option value="3">3회</option><option value="5">5회</option><option value="10">10회</option></select></label><button class="mini pri" type="button" id="lpgo">반복 재생</button><button class="mini" type="button" id="lpclr">지우기</button></div>
+</div>
+<p class="lead" id="sc-lead" style="margin-top:12px">문장을 누르면 그 문장만 읽습니다. 대본을 가려도 회색 막대를 누르면 들을 수 있습니다. 노란 표시는 More, 분홍 표시는 Most 구절입니다.</p>
+<div class="sc" id="sc"></div>
+</section>
+<section id="v-log" role="tabpanel" hidden></section>
+</main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="dlg" id="dlg" hidden><div class="box" role="dialog" aria-modal="true"><p id="dlg-m"></p><div class="row"><span class="sp"></span><button class="btn" type="button" id="dlg-n">취소</button><button class="btn pri" type="button" id="dlg-y">확인</button></div></div></div>
+<script type="application/json" id="data">{"secs":[{"id":"2-1","title":"경상의 지위와 불동심","n":1},{"id":"2-2","title":"맹분과 고자의 불동심","n":1},{"id":"2-3","title":"불동심의 방법","n":1},{"id":"2-4","title":"북궁유가 기른 용맹","n":2},{"id":"2-5","title":"맹시사가 기른 용맹","n":1},{"id":"2-6","title":"두 용맹과 지킨 바의 비교","n":1},{"id":"2-7","title":"증자가 전한 큰 용맹","n":1},{"id":"2-8","title":"기를 지킴과 요점을 지킴","n":1},{"id":"2-9","title":"고자와 맹자의 뜻·기 이해","n":5},{"id":"2-10","title":"뜻과 기가 서로 움직임","n":3},{"id":"2-11","title":"지언과 양기라는 두 장점","n":1},{"id":"2-12","title":"호연지기를 말하기 어려움","n":1},{"id":"2-13","title":"호연지기의 크고 굳센 바탕","n":1},{"id":"2-14","title":"의와 도를 돕는 호연지기","n":1},{"id":"2-15","title":"집의로 생겨나는 기","n":3},{"id":"2-16","title":"기필하지도 조장하지도 않음","n":7},{"id":"2-17","title":"말의 이치와 마음의 병통","n":4},{"id":"2-18","title":"성인이라는 공손추의 감탄","n":3},{"id":"2-19","title":"성인 칭찬을 거절하는 맹자","n":6},{"id":"2-20","title":"성인의 부분과 전체","n":2},{"id":"2-21","title":"성인의 제자들과 자처하지 않음","n":1},{"id":"2-22","title":"세 성인의 서로 다른 처신","n":5},{"id":"2-23","title":"공자와 같은 반열인가","n":2},{"id":"2-24","title":"성인들의 공통점","n":3},{"id":"2-25","title":"공자의 제자들이 평가할 자질","n":3},{"id":"2-26","title":"재아의 평가와 공자의 사공","n":1},{"id":"2-27","title":"자공의 예악에 의한 평가","n":1},{"id":"2-28","title":"유약의 비유와 공자의 융성함","n":2}],"sents":[{"id":"2-본001","sec":"2-1","ph":[{"p":"공손추가 물었다","t":[["공손추","公孫丑","000"],["문왈","問曰","00"]]},{"p":"선생님께 제나라의 경상 지위가 더해지셔서","t":[["부자","夫子","00"],["가제지경상하샤","加齊之卿相하샤","0000011"]]},{"p":"그곳에서 도를 행할 수 있게 되신다면","t":[["득행도언하시면","得行道焉하시면","0000111"]]},{"p":"비록 이로 말미암아 패업과 왕업을 이루시더라도","t":[["수유차패왕이라도","雖由此霸王이라도","00000111"]]},{"p":"괴이하지 않을 것이니","t":[["불이의리니","不異矣리니","00011"]]},{"p":"이와 같다면 마음을 동요하시겠습니까, 아니하시겠습니까","t":[["여차즉동심가","如此則動心가","000001"],["부호잇가","否乎잇가","0011"]]},{"p":"맹자께서 말씀하셨다, 아니다","t":[["맹자","孟子","00"],["왈","曰","0"],["부라","否라","01"]]},{"p":"나는 마흔부터 마음을 동요하지 않았다","t":[["아는","我는","01"],["사십이라","四十이라","0011"],["불동심호라","不動心호라","00011"]]}],"hs":"공손추가 물었다. ‘선생님께 제나라의 경과 재상의 지위가 더해지셔서 도를 행할 수 있게 되신다면, 비록 이로 말미암아 패자나 왕자의 업을 이루시더라도 괴이하지 않을 것이니, 이와 같다면 마음을 동요하시겠습니까, 동요하지 아니하시겠습니까?’ 맹자께서 말씀하셨다. ‘아니다. 나는 마흔이 되어서부터 마음을 동요하지 않았다.’"},{"id":"2-본002","sec":"2-2","ph":[{"p":"이와 같다면 선생님께서 맹분보다 뛰어나심이 멀 것입니다","t":[["왈","曰","0"],["약시즉부자","若是則夫子","00000"],["과맹분이","過孟賁이","0001"],["원의샤소이다","遠矣샤소이다","001111"]]},{"p":"맹자께서 말씀하셨다, 이것은 어렵지 않다","t":[["왈","曰","0"],["시","是","0"],["불난하니","不難하니","0011"]]},{"p":"고자도 나보다 먼저 마음을 동요하지 않았다","t":[["고자도","告子도","001"],["선아불동심하니라","先我不動心하니라","00000111"]]}],"hs":"공손추가 말하였다. ‘이와 같다면 선생님께서 맹분보다 뛰어나심이 멀 것입니다.’ 맹자께서 말씀하셨다. ‘이것은 어렵지 않으니, 고자도 나보다 먼저 마음을 동요하지 않았다.’"},{"id":"2-본003","sec":"2-3","ph":[{"p":"공손추가 말하였다. ‘마음을 동요하지 아니하는 데 방법이 있습니까?’ 맹자께서 말씀하셨다. ‘있느니라.’","t":[["왈","曰","0"],["불동심이","不動心이","0001"],["유도호잇가","有道乎잇가","00011"],["왈","曰","0"],["유하니라","有하니라","0111"]]}],"hs":"공손추가 말하였다. ‘마음을 동요하지 아니하는 데 방법이 있습니까?’ 맹자께서 말씀하셨다. ‘있느니라.’"},{"id":"2-본004","sec":"2-4","ph":[{"p":"북궁유가 용맹을 기른 것은","t":[["북궁유지양용야는","北宮黝之養勇也는","00000001"]]},{"p":"살갗이 찔려도 움찔하지 않고","t":[["불부요하며","不膚撓하며","00011"]]},{"p":"눈이 찔려도 돌려 피하지 않아서","t":[["불목도하야","不目逃하야","00011"]]},{"p":"한 터럭만큼이라도 남에게 꺾였다고 생각하면","t":[["사이일호나","思以一毫나","00001"],["좌어인이어든","挫於人이어든","000111"]]},{"p":"시장이나 조정에서 자신이 종아리를 맞는 것처럼 여긴 것이다","t":[["약달지어시조하야","若撻之於市朝하야","00000011"]]}],"hs":"북궁유가 용맹을 기른 것은 이러하다. 살갗이 찔려도 움찔하지 않고 눈을 찔려도 눈동자를 돌려 피하지 않았다. 한 터럭만큼이라도 남에게 꺾였다고 생각하면 마치 자신이 시장이나 조정에서 종아리를 맞는 것처럼 여겼다."},{"id":"2-본005","sec":"2-4","ph":[{"p":"털베옷 입은 사람에게서 모욕을 받지 않고","t":[["불수어갈관박하며","不受於褐寬博하며","00000011"]]},{"p":"또한 만승의 임금에게서도 모욕을 받지 않았다","t":[["역불수어만승지군하야","亦不受於萬乘之君하야","0000000011"]]},{"p":"만승의 임금을 찔러 죽임을 털베옷 입은 사내를 죽임처럼 보았다","t":[["시자만승지군호되","視刺萬乘之君호되","00000011"],["약자갈부하야","若刺褐夫하야","000011"]]},{"p":"엄하게 여길 제후가 없어서","t":[["무엄제후하야","無嚴諸侯하야","000011"]]},{"p":"비난하는 말이 이르면 반드시 되갚았다","t":[["악성이","惡聲이","001"],["지커든","至커든","011"],["필반지하니라","必反之하니라","000111"]]}],"hs":"털베로 지은 헐렁한 옷을 입은 천한 사람에게서도 [모욕을] 받아들이지 않았고, 또한 수레 만 대를 내는 임금에게서도 [모욕을] 받아들이지 않았다. 만승의 임금을 찔러 죽이는 일을 털베옷을 입은 사내를 찔러 죽이는 일과 같이 여겼다. 엄하게 여기는 제후가 없어서 비난하는 말이 이르면 반드시 그것을 되갚아 주었다."},{"id":"2-본006","sec":"2-5","ph":[{"p":"맹시사가 용맹을 기른 바는 이렇게 말한 것이다","t":[["맹시사지소양용야는","孟施舍之所養勇也는","000000001"],["왈","曰","0"]]},{"p":"이기지 못함을 보되 이김과 같이 여긴다","t":[["시불승호되","視不勝호되","00011"],["유승야로니","猶勝也로니","00011"]]},{"p":"적을 헤아린 뒤에야 나아가고","t":[["양적이후진하며","量敵而後進하며","0000011"]]},{"p":"승산을 헤아린 뒤에야 맞붙는다면","t":[["여승이후회하면","慮勝而後會하면","0000011"]]},{"p":"이는 삼군을 두려워하는 사람이다","t":[["시는","是는","01"],["외삼군자야니","畏三軍者也니","000001"]]},{"p":"내가 어찌 능히 반드시 이길 수 있겠는가","t":[["사","舍","0"],["기능위필승재리오","豈能爲必勝哉리오","00000011"]]},{"p":"능히 두려움이 없을 따름이다","t":[["능무구이이의라하니라","能無懼而已矣라하니라","0000001111"]]}],"hs":"맹시사가 용맹을 기른 바는 이러하다. 말하기를 “이기지 못하는 것을 보되 이기는 것과 같이 여긴다. 적을 헤아린 뒤에야 나아가고 이길 수 있을지 헤아린 뒤에야 맞붙는다면, 이는 제후의 군대인 삼군을 두려워하는 사람이다. 나 사가 어찌 능히 반드시 이길 수 있겠는가? 능히 [자기 마음에] 두려움이 없게 할 따름이다.”라고 하였다."},{"id":"2-본007","sec":"2-6","ph":[{"p":"맹시사는 증자와 유사하고","t":[["맹시사는","孟施舍는","0001"],["사증자하고","似曾子하고","00011"]]},{"p":"북궁유는 자하와 유사하다","t":[["북궁유는","北宮黝는","0001"],["사자하하니","似子夏하니","00011"]]},{"p":"두 사람의 용맹은 누가 더 나은지 모르겠으나","t":[["부이자지용이","夫二子之勇이","000001"],["미지기숙현이어니와","未知其孰賢이어니와","000001111"]]},{"p":"그러나 맹시사는 지키는 바가 요약되었다","t":[["연이맹시사는","然而孟施舍는","000001"],["수","守","0"],["약야니라","約也니라","0011"]]}],"hs":"맹시사는 증자와 유사하고 북궁유는 자하와 유사하다. 두 사람의 용맹은 그 둘 가운데 누가 더 뛰어난지 알지 못하겠으나, 맹시사는 지키는 바가 요약되었다."},{"id":"2-본008","sec":"2-7","ph":[{"p":"옛날 증자께서 자양에게 말씀하셨다","t":[["석자에","昔者에","001"],["증자","曾子","00"],["위자양왈","謂子襄曰","0000"]]},{"p":"자네는 용맹을 좋아하는가","t":[["자","子","0"],["호용호아","好勇乎아","0001"]]},{"p":"내가 일찍이 선생님께 큰 용맹을 들었다","t":[["오상문대용어부자의로니","吾嘗聞大勇於夫子矣로니","00000000011"]]},{"p":"스스로 돌아보아 떳떳하지 못하면","t":[["자반이불축이면","自反而不縮이면","0000011"]]},{"p":"갈관박이라도 내가 그를 두렵게 하지 못하겠지만","t":[["수갈관박이라도","雖褐寬博이라도","0000111"],["오불췌언이어니와","吾不惴焉이어니와","00001111"]]},{"p":"스스로 돌아보아 떳떳하면","t":[["자반이축이면","自反而縮이면","000011"]]},{"p":"천만 사람이라도 나는 나아가겠다","t":[["수천만인이라도","雖千萬人이라도","0000111"],["오왕의라하시니라","吾往矣라하시니라","00011111"]]}],"hs":"옛날에 증자께서 자양에게 일러 말씀하셨다. “자네는 용맹을 좋아하는가? 내가 일찍이 선생님께 큰 용맹에 대해 들었다. 스스로를 돌이켜 보아 떳떳하지 못하면, 비록 갈관박이라도 내가 그를 두렵게 하지 못하겠지만, 스스로를 돌이켜 보아 떳떳하면, 비록 천만 사람이 [앞을 막더라도] 나는 나아가겠다.”"},{"id":"2-본009","sec":"2-8","ph":[{"p":"맹시사가 지킨 것은 기였다. 또한 증자께서 지키신 바가 요약된 것만 못하다.","t":[["맹시사지수는","孟施舍之守는","000001"],["기라","氣라","01"],["우불여증자지수","又不如曾子之守","0000000"],["약야니라","約也니라","0011"]]}],"hs":"맹시사가 지킨 것은 기였다. 또한 증자께서 지키신 바가 요약된 것만 못하다."},{"id":"2-본010","sec":"2-9","ph":[{"p":"감히 선생님께서 불동심하시는 것과","t":[["왈","曰","0"],["감문부자지불동심과","敢問夫子之不動心과","000000001"]]},{"p":"고자가 불동심한 것을","t":[["여고자지불동심을","與告子之不動心을","00000001"]]},{"p":"가히 얻어 들을 수 있겠습니까","t":[["가득문여잇가","可得聞與잇가","000011"]]}],"hs":"공손추가 말하였다. “감히 묻습니다. 선생님께서 마음을 동요하지 않으시는 것과 고자가 마음을 동요하지 않는 것을 가히 얻어 들을 수 있겠습니까?”"},{"id":"2-본011","sec":"2-9","ph":[{"p":"고자가 말하였다","t":[["고자왈","告子曰","000"]]},{"p":"말을 이해하지 못하면 마음에서 구하지 말고","t":[["불득어언이어든","不得於言이어든","0000111"],["물구어심하며","勿求於心하며","000011"]]},{"p":"마음을 이해하지 못하면 기에서 구하지 말라","t":[["불득어심이어든","不得於心이어든","0000111"],["물구어기라하니","勿求於氣라하니","0000111"]]}],"hs":"(맹자께서 답하시기를) 고자는 ‘말을 이해하지 못하거든 마음에서 추구하지 말며, 마음을 이해하지 못하거든 기에서 추구하지 말라’고 하였으니."},{"id":"2-본012","sec":"2-9","ph":[{"p":"마음을 이해하지 못하면 기에서 구하지 말라는 것은 괜찮겠지만","t":[["불득어심이어든","不得於心이어든","0000111"],["물구어기는","勿求於氣는","00001"],["가커니와","可커니와","0111"]]},{"p":"말을 이해하지 못하면 마음에서 구하지 말라는 것은 옳지 않다","t":[["불득어언이어든","不得於言이어든","0000111"],["물구어심은","勿求於心은","00001"],["불가하니","不可하니","0011"]]}],"hs":"‘마음을 이해하지 못하거든 기에서 추구하지 말라’는 것은 괜찮겠지만, ‘말을 이해하지 못하거든 마음에서 추구하지 말라’는 것은 옳지 않으니,"},{"id":"2-본013","sec":"2-9","ph":[{"p":"대저 뜻은 기의 장수이고","t":[["부지는","夫志는","001"],["기지수야오","氣之帥也오","00001"]]},{"p":"기는 몸을 채우는 것이니","t":[["기는","氣는","01"],["체지충야니","體之充也니","00001"]]},{"p":"대저 뜻이 지극하고 기는 그다음이다","t":[["부지","夫志","00"],["지언이오","至焉이오","0011"],["기","氣","0"],["차언이니","次焉이니","0011"]]}],"hs":"대저 뜻은 기의 장수이고, 기는 몸을 채우는 것이니, 대저 뜻이 지극하고 기는 그 다음이 되는 것이니,"},{"id":"2-본014","sec":"2-9","ph":[{"p":"그러므로 ‘그 뜻을 잡아 지키고서도 그 기를 함부로 하지 말라’고 하느니라.","t":[["고로","故로","01"],["왈","曰","0"],["지기지오도","持其志오도","00011"],["무포기기라하니라","無暴其氣라하니라","00001111"]]}],"hs":"그러므로 ‘그 뜻을 잡아 지키고서도 그 기를 함부로 하지 말라’고 하느니라."},{"id":"2-본015","sec":"2-10","ph":[{"p":"이미 뜻이 지극하고 기는 다음이라고 말씀하시고","t":[["기왈지지언이오","旣曰志至焉이오","0000011"],["기차언이라하시고","氣次焉이라하시고","00011111"]]},{"p":"또 뜻을 지키고서도 기를 함부로 하지 말라고 말씀하신 것은","t":[["우왈지기지오도","又曰持其志오도","0000011"],["무포기기자는","無暴其氣者는","000001"]]},{"p":"어째서입니까","t":[["하야잇고","何也잇고","0011"]]}],"hs":"공손추가 물었다. “이미 ‘뜻이 지극하고 기는 그다음이다’라고 말씀하시고, 또 ‘그 뜻을 잡아 지키고서도 그 기운을 함부로 하지 말라’고 말씀하신 것은 어째서입니까?”"},{"id":"2-본016","sec":"2-10","ph":[{"p":"맹자께서 말씀하셨다. “뜻이 한결같이 한곳에 모이면 기를 움직일 수 있고, 기가 한결같이 한곳에 모이면 뜻을 움직일 수 있으니,","t":[["왈","曰","0"],["지일즉동기하고","志壹則動氣하고","0000011"],["기일즉동지야니","氣壹則動志也니","0000001"]]}],"hs":"맹자께서 말씀하셨다. “뜻이 한결같이 한곳에 모이면 기를 움직일 수 있고, 기가 한결같이 한곳에 모이면 뜻을 움직일 수 있으니,"},{"id":"2-본017","sec":"2-10","ph":[{"p":"지금 저 넘어지는 자와 달려가는 자를 보면, 이는 기의 작용인데도 도리어 그 사람의 마음을 움직이는 것이다.”","t":[["금부궐자추자","今夫蹶者趍者","000000"],["시기야","是氣也","000"],["이반동기심이니라","而反動其心이니라","00000111"]]}],"hs":"지금 저 넘어지는 자와 달려가는 자를 보면, 이는 기의 작용인데도 도리어 그 사람의 마음을 움직이는 것이다.”"},{"id":"2-본018","sec":"2-11","ph":[{"p":"감히 묻습니다, 선생님께서는 어디가 뛰어나십니까","t":[["감문부자는","敢問夫子는","00001"],["오호장이시니잇고","惡乎長이시니잇고","00011111"]]},{"p":"맹자께서 말씀하셨다, 나는 말의 이치를 알며","t":[["왈","曰","0"],["아는","我는","01"],["지언하며","知言하며","0011"]]},{"p":"나의 호연지기를 잘 기른다","t":[["아는","我는","01"],["선양오의","善養吾의","0001"],["호연지기하노라","浩然之氣하노라","0000111"]]}],"hs":"공손추가 물었다. “감히 묻습니다. 선생님께서는 어디가 뛰어나십니까?” 맹자께서 말씀하셨다. “나는 말의 이치를 알며, 나는 나의 넓디넓은 호연지기를 잘 기른다.”"},{"id":"2-본019","sec":"2-12","ph":[{"p":"공손추가 물었다. “감히 묻습니다. 무엇을 일러 호연지기라고 합니까?” 맹자께서 말씀하셨다. “말하기가 어렵다.”","t":[["감문하위호연지기잇고","敢問何謂浩然之氣잇고","0000000011"],["왈","曰","0"],["난언야니라","難言也니라","00011"]]}],"hs":"공손추가 물었다. “감히 묻습니다. 무엇을 일러 호연지기라고 합니까?” 맹자께서 말씀하셨다. “말하기가 어렵다.”"},{"id":"2-본020","sec":"2-13","ph":[{"p":"그 기가 됨이 지극히 크고 지극히 굳세니","t":[["기위기야","其爲氣也","0000"],["지대지강하니","至大至剛하니","000011"]]},{"p":"올곧음으로써 길러 해치지 않으면","t":[["이직양이무해","以直養而無害","000000"]]},{"p":"천지 사이를 가득 채운다","t":[["즉색우천지지간이니라","則塞于天地之間이니라","0000000111"]]}],"hs":"그 기가 됨이 지극히 크고 지극히 굳세니, 올곧음으로써 길러서 해치지 않으면 하늘과 땅 사이를 가득 채우는 것이다."},{"id":"2-본021","sec":"2-14","ph":[{"p":"그 기됨이 의와 도에 짝하니, 이것들(의와 도)이 없으면 기운이 쭈그러든다.","t":[["기위기야","其爲氣也","0000"],["배의여도하니","配義與道하니","000011"],["무시면","無是면","001"],["뇌야니라","餒也니라","0011"]]}],"hs":"그 기됨이 의와 도에 짝하니, 이것들(의와 도)이 없으면 기운이 쭈그러든다."},{"id":"2-본022","sec":"2-15","ph":[{"p":"이 호연지기는 의를 모아서 생겨나는 바이다. 의가 밖에서 갑자기 엄습하여 그 기를 취득하는 것이 아니다.","t":[["시집의소생자라","是集義所生者라","0000001"],["비의","非義","00"],["습이취지야니","襲而取之也니","000001"]]}],"hs":"이 호연지기는 의를 모아서 생겨나는 바이다. 의가 밖에서 갑자기 엄습하여 그 기를 취득하는 것이 아니다."},{"id":"2-본023","sec":"2-15","ph":[{"p":"행함에 마음에 만족스럽지 않은 바가 있으면 호연지기가 쭈그러들 것이다.","t":[["행유불겸어심","行有不慊於心","000000"],["즉뇌의니","則餒矣니","0001"]]}],"hs":"행함에 마음에 만족스럽지 않은 바가 있으면 호연지기가 쭈그러들 것이다."},{"id":"2-본024","sec":"2-15","ph":[{"p":"내가 그러므로 ‘고자는 일찍이 의를 알지 못했다’고 말하는 것이니, 그가 의를 외부의 것으로 여겼기 때문이다.","t":[["아","我","0"],["고로","故로","01"],["왈","曰","0"],["고자","告子","00"],["미상지의라하노니","未嘗知義라하노니","00001111"],["이기외지야일새니라","以其外之也일새니라","000001111"]]}],"hs":"내가 그러므로 ‘고자는 일찍이 의를 알지 못했다’고 말하는 것이니, 그가 의를 외부의 것으로 여겼기 때문이다."},{"id":"2-본025","sec":"2-16","ph":[{"p":"반드시 일삼으면서도 효과를 미리 기대하지 말라","t":[["필유사언이물정하야","必有事焉而勿正하야","000000011"]]},{"p":"마음에 잊지 말라","t":[["심물망하며","心勿忘하며","00011"]]},{"p":"억지로 자라도록 돕지 말라","t":[["물조장야하야","勿助長也하야","000011"]]},{"p":"송나라 사람처럼 하지 말라","t":[["무약송인연이어다","無若宋人然이어다","00000111"]]}],"hs":"반드시 기를 기르는 일을 일삼으면서도 미리 효과를 기대하지 말며, 마음에 잊지 말고, 억지로 자라게 하지 말며, 송나라 사람처럼 하지 말아야 한다."},{"id":"2-본026","sec":"2-16","ph":[{"p":"송나라 사람 중에 자기 싹이 자라지 않는 것을 근심하여 그것을 뽑은 자가 있었다.","t":[["송인이","宋人이","001"],["유민기묘지불장이알지자러니","有閔其苗之不長而揠之者러니","0000000000011"]]}],"hs":"송나라 사람 중에 자기 싹이 자라지 않는 것을 근심하여 그것을 뽑은 자가 있었다."},{"id":"2-본027","sec":"2-16","ph":[{"p":"그가 멍한 듯 돌아와 집안 식구에게 ‘오늘 피곤하구나. 내가 싹이 자라는 것을 도왔노라’라고 말했다.","t":[["망망연귀하야","芒芒然歸하야","000011"],["위기인왈","謂其人曰","0000"],["금일에","今日에","001"],["병의와라","病矣와라","0011"],["여","予","0"],["조묘장의와라하야늘","助苗長矣와라하야늘","000011111"]]}],"hs":"그가 멍한 듯 돌아와 집안 식구에게 ‘오늘 피곤하구나. 내가 싹이 자라는 것을 도왔노라’라고 말했다."},{"id":"2-본028","sec":"2-16","ph":[{"p":"그의 아들이 종종걸음으로 달려가 그 싹을 살펴보니, 싹이 말라 죽었더라.","t":[["기자","其子","00"],["추이왕시지하니","趨而往視之하니","0000011"],["묘즉고의러라","苗則槁矣러라","000011"]]}],"hs":"그의 아들이 종종걸음으로 달려가 그 싹을 살펴보니, 싹이 말라 죽었더라."},{"id":"2-본029","sec":"2-16","ph":[{"p":"하늘 아래에 싹이 자라는 것을 억지로 돕지 않으려는 자가 적을 것이니,","t":[["천하지불조묘장자","天下之不助苗長者","00000000"],["과의니","寡矣니","001"]]}],"hs":"하늘 아래에 싹이 자라는 것을 억지로 돕지 않으려는 자가 적을 것이니,"},{"id":"2-본030","sec":"2-16","ph":[{"p":"보탬이 없다고 여겨 내버려 두는 자는","t":[["이위무익이사지자는","以爲無益而舍之者는","000000001"]]},{"p":"싹의 김을 매지 않는 자이고","t":[["불운묘자야오","不耘苗者也오","000001"]]},{"p":"자라도록 돕는 자는 싹을 뽑는 자이다","t":[["조지장자는","助之長者는","00001"],["알묘자야니","揠苗者也니","00001"]]}],"hs":"보탬이 없다고 여겨 싹을 내버려 두는 자는 김매지 않는 자이고, 그것이 자라도록 돕는 자는 싹을 뽑는 자이다."},{"id":"2-본031","sec":"2-16","ph":[{"p":"단지 도움이 없을 뿐만이 아니라 또 그 싹을 해친다.","t":[["비도무익이라","非徒無益이라","000011"],["이우해지니라","而又害之니라","000011"]]}],"hs":"단지 도움이 없을 뿐만이 아니라 또 그 싹을 해친다."},{"id":"2-본032","sec":"2-17","ph":[{"p":"무엇을 일러 말을 안다고 하는 것입니까?","t":[["하위지언이니잇고","何謂知言이니잇고","00001111"]]}],"hs":"무엇을 일러 말을 안다고 하는 것입니까?"},{"id":"2-본033","sec":"2-17","ph":[{"p":"편벽된 말에는 그 가려진 바를 알고","t":[["왈","曰","0"],["피사에","詖辭에","001"],["지기소폐하며","知其所蔽하며","000011"]]},{"p":"넘치는 말에는 그 빠진 바를 알며","t":[["음사에","淫辭에","001"],["지기소함하며","知其所陷하며","000011"]]},{"p":"사악한 말에는 그 이치에서 떨어진 바를 알고","t":[["사사에","邪辭에","001"],["지기소리하며","知其所離하며","000011"]]},{"p":"피하는 말에는 그 궁한 바를 안다","t":[["둔사에","遁辭에","001"],["지기소궁이니","知其所窮이니","000011"]]}],"hs":"맹자께서 말씀하셨다. “편벽된 말에 대해서는 그가 가려져 있는 바를 알아차리며, 넘치는 말에 대해서는 그가 빠져 있는 바를 알아차리며, 사악한 말에 대해서는 그가 이치에서 떨어져 있는 바를 알아차리며, 도망가는 말에 대해서는 그가 궁한 바를 알아차리니,"},{"id":"2-본034","sec":"2-17","ph":[{"p":"이런 잘못된 말은 그 마음에서 생겨나 그 정치나 정책을 해치며, 그 정치나 정책에서 피어나 그 일을 해치게 되니,","t":[["생어기심하야","生於其心하야","000011"],["해어기정하며","害於其政하며","000011"],["발어기정하야","發於其政하야","000011"],["해어기사하나니","害於其事하나니","0000111"]]}],"hs":"이런 잘못된 말은 그 마음에서 생겨나 그 정치나 정책을 해치며, 그 정치나 정책에서 피어나 그 일을 해치게 되니,"},{"id":"2-본035","sec":"2-17","ph":[{"p":"성인께서 다시 일어나시더라도 반드시 내 말을 따르실 것이다.”","t":[["성인이","聖人이","001"],["부기샤도","復起샤도","0011"],["필종오언의시리라","必從吾言矣시리라","00000111"]]}],"hs":"성인께서 다시 일어나시더라도 반드시 내 말을 따르실 것이다.”"},{"id":"2-본036","sec":"2-18","ph":[{"p":"재아와 자공은 말을 잘하였고","t":[["재아자공은","宰我子貢은","00001"],["선위설사하고","善爲說辭하고","000011"]]},{"p":"염우와 민자와 안연은 덕행을 잘 말하였다","t":[["염우민자안연은","冉牛閔子顔淵은","0000001"],["선언덕행이러니","善言德行이러니","0000111"]]}],"hs":"재아와 자공은 말을 잘하였고, 염우와 민자와 안연은 덕행을 잘 말하였는데,"},{"id":"2-본037","sec":"2-18","ph":[{"p":"공자께서는 그 둘을 겸하셨는데도 말씀하시기를 “나는 말로 하는 명령(외교 문서)에 있어서는 능하지 못하다.”라고 하셨으니,","t":[["공자","孔子","00"],["겸지하샤대","兼之하샤대","00111"],["왈","曰","0"],["아","我","0"],["어사명즉불능야로라하시니","於辭命則不能也로라하시니","000000011111"]]}],"hs":"공자께서는 그 둘을 겸하셨는데도 말씀하시기를 “나는 말로 하는 명령(외교 문서)에 있어서는 능하지 못하다.”라고 하셨으니,"},{"id":"2-본038","sec":"2-18","ph":[{"p":"그렇다면 선생님께서는 이미 성인이시겠습니다.","t":[["연즉부자는","然則夫子는","00001"],["기성의호신저","旣聖矣乎신뎌","000011"]]}],"hs":"그렇다면 선생님께서는 이미 성인이시겠습니다."},{"id":"2-본039","sec":"2-19","ph":[{"p":"맹자께서 말씀하셨다. “아! 이것이 무슨 말이냐?","t":[["왈","曰","0"],["오라","惡라","01"],["시하언야오","是何言也오","00001"]]}],"hs":"맹자께서 말씀하셨다. “아! 이것이 무슨 말이냐?"},{"id":"2-본040","sec":"2-19","ph":[{"p":"옛날에 자공이 공자께 물어 말하기를 “선생님께서는 성인이시겠습니다.”라고 하였다.","t":[["석자에","昔者에","001"],["자공이","子貢이","001"],["문어공자왈","問於孔子曰","00000"],["부자는","夫子는","001"],["성의호신저","聖矣乎신뎌","00011"]]}],"hs":"옛날에 자공이 공자께 물어 말하기를 “선생님께서는 성인이시겠습니다.”라고 하였다."},{"id":"2-본041","sec":"2-19","ph":[{"p":"공자께서 말씀하셨다. “성인의 경지는 내가 능하지 못하지만, 나는 배우기를 싫어하지 아니하고 가르치기를 게을리하지 아니한다.”","t":[["공자","孔子","00"],["왈","曰","0"],["성즉오불능이어니와","聖則吾不能이어니와","000001111"],["아는","我는","01"],["학불염이교불권야로라","學不厭而敎不倦也로라","0000000011"]]}],"hs":"공자께서 말씀하셨다. “성인의 경지는 내가 능하지 못하지만, 나는 배우기를 싫어하지 아니하고 가르치기를 게을리하지 아니한다.”"},{"id":"2-본042","sec":"2-19","ph":[{"p":"자공이 말하였다. “배우기를 싫어하지 않는 것은 지혜로움이고, 가르치기를 게을리하지 않는 것은 인이니,","t":[["자공이","子貢이","001"],["왈","曰","0"],["학불염은","學不厭은","0001"],["지야오","智也오","001"],["교불권은","敎不倦은","0001"],["인야니","仁也니","001"]]}],"hs":"자공이 말하였다. “배우기를 싫어하지 않는 것은 지혜로움이고, 가르치기를 게을리하지 않는 것은 인이니,"},{"id":"2-본043","sec":"2-19","ph":[{"p":"인하시고 또 지혜로우시니 선생님께서는 이미 성인이십니다.”라고 하였으니,","t":[["인차지하시니","仁且智하시니","000111"],["부자는","夫子는","001"],["기성의신저하니","旣聖矣신뎌하니","0001111"]]}],"hs":"인하시고 또 지혜로우시니 선생님께서는 이미 성인이십니다.”라고 하였으니,"},{"id":"2-본044","sec":"2-19","ph":[{"p":"저 성인의 경지는 공자께서도 자처하지 않으셨으니, 이것이 무슨 말이냐?”","t":[["부성은","夫聖은","001"],["공자도","孔子도","001"],["불거하시니","不居하시니","00111"],["시하언야오","是何言也오","00001"]]}],"hs":"저 성인의 경지는 공자께서도 자처하지 않으셨으니, 이것이 무슨 말이냐?”"},{"id":"2-본045","sec":"2-20","ph":[{"p":"옛날 몰래 그것을 들었으니","t":[["석자에","昔者에","001"],["절문지호니","竊聞之호니","00011"]]},{"p":"자하·자유·자장은 모두 성인의 한 사지를 소유하였다","t":[["자하자유자장은","子夏子游子張은","0000001"],["개유성인지일체하고","皆有聖人之一體하고","000000011"]]}],"hs":"옛날에 몰래 그것을 들었으니, 자하와 자유와 자장은 모두 성인의 한 사지를 소유하였고,"},{"id":"2-본046","sec":"2-20","ph":[{"p":"염우와 민자와 안연은 성인의 몸 전체를 갖추었으되 미미하였다고 하니, 감히 편안히 여기시는 바를 묻습니다.","t":[["염우민자안연은","冉牛閔子顔淵은","0000001"],["즉구체이미라하니","則具體而微라하니","00000111"],["감문소안하노이다","敢問所安하노이다","00001111"]]}],"hs":"염우와 민자와 안연은 성인의 몸 전체를 갖추었으되 미미하였다고 하니, 감히 편안히 여기시는 바를 묻습니다."},{"id":"2-본047","sec":"2-21","ph":[{"p":"맹자께서 말씀하셨다. “우선 이것을 내버려 두어라.”","t":[["왈","曰","0"],["고사시하라","姑舍是하라","00011"]]}],"hs":"맹자께서 말씀하셨다. “우선 이것을 내버려 두어라.”"},{"id":"2-본048","sec":"2-22","ph":[{"p":"공손추가 말하였다. “백이와 이윤은 어떻습니까?”","t":[["왈","曰","0"],["백이이윤은","伯夷伊尹은","00001"],["하여하니잇고","何如하니잇고","001111"]]}],"hs":"공손추가 말하였다. “백이와 이윤은 어떻습니까?”"},{"id":"2-본049","sec":"2-22","ph":[{"p":"도가 같지 아니하다","t":[["왈","曰","0"],["불동도하니","不同道하니","00011"]]},{"p":"제대로 된 임금이 아니면 섬기지 않고","t":[["비기군불사하며","非其君不事하며","0000011"]]},{"p":"제대로 된 백성이 아니면 부리지 않아","t":[["비기민불사하야","非其民不使하야","0000011"]]},{"p":"다스려지면 나아가고 어지러우면 물러난 이는 백이이다","t":[["치즉진하고","治則進하고","00011"],["난즉퇴는","亂則退는","0001"],["백이야오","伯夷也오","0001"]]}],"hs":"맹자께서 말씀하셨다. “도가 같지 아니하니, 그 제대로 된 임금이 아니라면 섬기지 않았으며 그 제대로 된 백성이 아니라면 부리지 아니하여, 다스려지면 나아갔고 어지러워지면 물러난 이는 백이였고,"},{"id":"2-본050","sec":"2-22","ph":[{"p":"누구를 섬긴들 임금이 아니겠으며 누구를 부린들 백성이 아니겠는가 하여, 다스려져도 또한 나아갔고 어지러워도 또한 나아간 이는 이윤이었고,","t":[["하사비군이며","何事非君이며","000011"],["하사비민이리오하야","何使非民이리오하야","000011111"],["치역진하며","治亦進하며","00011"],["난역진은","亂亦進은","0001"],["이윤야오","伊尹也오","0001"]]}],"hs":"누구를 섬긴들 임금이 아니겠으며 누구를 부린들 백성이 아니겠는가 하여, 다스려져도 또한 나아갔고 어지러워도 또한 나아간 이는 이윤이었고,"},{"id":"2-본051","sec":"2-22","ph":[{"p":"가히 써 벼슬할 만하면 벼슬하고","t":[["가이사즉사하며","可以仕則仕하며","0000011"]]},{"p":"가히 써 그칠 만하면 그치며","t":[["가이지즉지하며","可以止則止하며","0000011"]]},{"p":"가히 써 오래 머물 만하면 머물고","t":[["가이구즉구하며","可以久則久하며","0000011"]]},{"p":"가히 써 빨리 떠날 만하면 떠나신 이는 공자이시다","t":[["가이속즉속은","可以速則速은","000001"],["공자야시니","孔子也시니","00011"]]}],"hs":"가히 써 벼슬할 만하면 벼슬하셨으며, 가히 써 그칠 만하면 그치셨으며, 가히 써 오래 머물 만하면 오래 머무셨으며, 가히 써 빨리 떠날 만하면 빨리 떠나신 이는 공자이시니,"},{"id":"2-본052","sec":"2-22","ph":[{"p":"모두 옛 성인들이시다","t":[["개고성인야라","皆古聖人也라","000001"]]},{"p":"나는 아직 능히 그처럼 행함이 있지 못하지만","t":[["오미능유행언이어니와","吾未能有行焉이어니와","0000001111"]]},{"p":"마침내 원하는 바라면 공자를 배우고자 한다","t":[["내소원즉학공자야로라","乃所願則學孔子也로라","0000000011"]]}],"hs":"모두 옛 성인들이시다. 나는 아직 능히 그분들만큼 행함이 있지는 못하지만, 마침내 내가 원하는 바라면 공자를 배우고자 한다.”"},{"id":"2-본053","sec":"2-23","ph":[{"p":"공손추가 물었다. “백이와 이윤이 공자께 대해서 이와 같이 같은 반열인 것입니까?”","t":[["백이이윤이","伯夷伊尹이","00001"],["어공자에","於孔子에","0001"],["약시반호잇가","若是班乎잇가","000011"]]}],"hs":"공손추가 물었다. “백이와 이윤이 공자께 대해서 이와 같이 같은 반열인 것입니까?”"},{"id":"2-본054","sec":"2-23","ph":[{"p":"맹자께서 말씀하셨다. “아니다. 살아가는 백성이 있음으로부터 써 지금에 오기까지, 공자와 같은 성인은 아직 있지 아니하셨다.”","t":[["왈","曰","0"],["부라","否라","01"],["자유생민이래로","自有生民以來로","0000001"],["미유공자야시니라","未有孔子也시니라","00000111"]]}],"hs":"맹자께서 말씀하셨다. “아니다. 살아가는 백성이 있음으로부터 써 지금에 오기까지, 공자와 같은 성인은 아직 있지 아니하셨다.”"},{"id":"2-본055","sec":"2-24","ph":[{"p":"공손추가 말하였다. “그렇다면 같은 점은 있습니까?”","t":[["왈","曰","0"],["연즉유동여잇가","然則有同與잇가","0000011"]]}],"hs":"공손추가 말하였다. “그렇다면 같은 점은 있습니까?”"},{"id":"2-본056","sec":"2-24","ph":[{"p":"같은 점이 있다","t":[["왈","曰","0"],["유하니","有하니","011"]]},{"p":"백 리의 땅을 얻어 그곳에 임금 노릇을 하게 하면","t":[["득백리지지이군지면","得百里之地而君之면","000000001"]]},{"p":"모두 능히 그 땅으로써 제후를 조회시키고 천하를 소유할 수 있다","t":[["개능이조제후유천하어니와","皆能以朝諸侯有天下어니와","000000000111"]]}],"hs":"맹자께서 말씀하셨다. “같은 점이 있으니, 백 리의 땅을 얻어서 그곳에 임금 노릇을 하게 하면, 모두 능히 그 백 리의 땅으로써 제후들을 조회시키고 천하를 소유할 수 있지만,"},{"id":"2-본057","sec":"2-24","ph":[{"p":"하나의 불의를 행하거나 죄 없는 한 사람을 죽여 천하를 얻는 것은","t":[["행일불의하며","行一不義하며","000011"],["살일불고이득천하는","殺一不辜而得天下는","000000001"]]},{"p":"모두 하지 않을 것이니","t":[["개불위야리니","皆不爲也리니","000011"]]},{"p":"이것은 같다","t":[["시즉동하니라","是則同하니라","000111"]]}],"hs":"하나의 의롭지 못한 일을 행하거나 죄 없는 한 사람을 죽여서 천하를 얻는 것은 모두 하지 않을 것이니, 이것은 같다.”"},{"id":"2-본058","sec":"2-25","ph":[{"p":"공손추가 말하였다. “감히 그들이 써 다른 바를 묻습니다.”","t":[["왈","曰","0"],["감문기소이이하노이다","敢問其所以異하노이다","0000001111"]]}],"hs":"공손추가 말하였다. “감히 그들이 써 다른 바를 묻습니다.”"},{"id":"2-본059","sec":"2-25","ph":[{"p":"맹자께서 말씀하셨다. “재아와 자공과 유약은 지혜가 족히 써 성인을 알 수 있으니,","t":[["왈","曰","0"],["재아자공유약은","宰我子貢有若은","0000001"],["지족이지성인이니","智足以知聖人이니","00000011"]]}],"hs":"맹자께서 말씀하셨다. “재아와 자공과 유약은 지혜가 족히 써 성인을 알 수 있으니,"},{"id":"2-본060","sec":"2-25","ph":[{"p":"수준이 낮다고 하더라도, 그들이 좋아하는 바에 아첨하는 데까지는 이르지 않을 것이다.”","t":[["오","汙","0"],["불지아기소호니라","不至阿其所好니라","00000011"]]}],"hs":"수준이 낮다고 하더라도, 그들이 좋아하는 바에 아첨하는 데까지는 이르지 않을 것이다.”"},{"id":"2-본061","sec":"2-26","ph":[{"p":"재아가 말하였다. “내 입장으로써 선생님을 보건대, 요임금과 순임금보다 뛰어나심이 멀도다.”","t":[["재아","宰我","00"],["왈","曰","0"],["이여관어부자컨댄","以予觀於夫子컨댄","00000011"],["현어요순이","賢於堯舜이","00001"],["원의샷다","遠矣샷다","0011"]]}],"hs":"재아가 말하였다. “내 입장으로써 선생님을 보건대, 요임금과 순임금보다 뛰어나심이 멀도다.”"},{"id":"2-본062","sec":"2-27","ph":[{"p":"자공이 그 예를 보면 그 정치를 알 수 있다고 말했다","t":[["자공이","子貢이","001"],["왈","曰","0"],["견기례이지기정하며","見其禮而知其政하며","000000011"]]},{"p":"그 음악을 듣고 그 덕을 알 수 있으니","t":[["문기악이지기덕이니","聞其樂而知其德이니","000000011"]]},{"p":"백 대의 뒤에서부터 백 대의 왕을 차등시켜 보면","t":[["유백세지후하야","由百世之後하야","0000011"],["등백세지왕컨댄","等百世之王컨댄","0000011"]]},{"p":"그것을 능히 피할 이는 아무도 없고","t":[["막지능위야니","莫之能違也니","000001"]]},{"p":"살아가는 백성으로부터 써 지금에 오기까지 선생님 같은 분은 아직 없었다","t":[["자생민이래로","自生民以來로","000001"],["미유부자야시니라","未有夫子也시니라","00000111"]]}],"hs":"자공이 말하였다. “그 사람의 예를 보고 그 정치를 알 수 있으며, 그 음악을 듣고 그 덕을 알 수 있으니, 백 대의 뒤에서부터 백 대의 왕들을 차등시켜 보건대 그것을 능히 피할 이는 아무도 없으니, 살아가는 백성으로부터 써 지금에 오기까지 선생님과 같은 분은 아직 있지 아니하셨다.”"},{"id":"2-본063","sec":"2-28","ph":[{"p":"유약이 말하였다, 어찌 단지 사람뿐이겠는가","t":[["유약이","有若이","001"],["왈","曰","0"],["기유민재리오","豈惟民哉리오","000011"]]},{"p":"기린이 달려가는 짐승에 있어서와","t":[["기린지어주수와","麒麟之於走獸와","0000001"]]},{"p":"봉황이 날아가는 새에 있어서와","t":[["봉황지어비조와","鳳凰之於飛鳥와","0000001"]]},{"p":"태산이 언덕과 개미 둑에 있어서와","t":[["태산지어구질과","泰山之於丘垤와","0000001"]]},{"p":"황하·바다가 길가의 장마물에 있어서가 같은 부류이며","t":[["하해지어행료에","河海之於行潦에","0000001"],["류야며","類也며","001"]]},{"p":"성인이 사람에 있어서도 또한 같은 부류이시다","t":[["성인지어민에","聖人之於民에","000001"],["역류야시니","亦類也시니","00011"]]}],"hs":"유약이 말하였다. “어찌 단지 사람뿐이겠는가? 기린이 달려가는 짐승에 있어서와 봉황이 날아가는 새에 있어서와 태산이 언덕과 개미 둑에 있어서와 황하와 바다가 길가의 장마물에 있어서가 같은 부류이며, 성인이 사람에 있어서도 또한 같은 부류이시니,"},{"id":"2-본064","sec":"2-28","ph":[{"p":"그 부류에서 빼어나오고 그 모임에서 특별히 뛰어나시지만","t":[["출어기류하며","出於其類하며","000011"],["발호기췌나","拔乎其萃나","00001"]]},{"p":"살아가는 백성으로부터 써 지금에 오기까지","t":[["자생민이래로","自生民以來로","000001"]]},{"p":"공자보다 더 융성한 이는 아직 없으셨다","t":[["미유성어공자야시니라","未有盛於孔子也시니라","0000000111"]]}],"hs":"그 부류에서 빼어나오시며 그 모임에서 특별히 뛰어나시지만, 살아가는 백성으로부터 써 지금에 오기까지 공자보다 더 융성한 이는 아직 있지 아니하셨다.”"}]}</script>
+<script>
+{
+'use strict';
+const $=(s,el=document)=>el.querySelector(s);
+const $$=(s,el=document)=>[...el.querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const KEY='mz3c2-amsong-v1',UIKEY='mz3c2-amsong-ui';
+const IC={
+play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l10.5-6.5z"/></svg>',
+pause:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>',
+next:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 6v12l8.5-6zM14 6h3v12h-3z"/></svg>',
+prev:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19 6v12l-8.5-6zM7 6h3v12H7z"/></svg>',
+again:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M5 12a7 7 0 1 0 2.1-5"/><path fill="currentColor" d="M4 3.5v6h6z"/></svg>',
+spk:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9.5h4l5-4v13l-5-4H4z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>'};
+
+/* ───────── 본문 색인 ───────── */
+const D=JSON.parse($('#data').textContent);
+const SECS=D.secs.map((s,i)=>({id:s.id,title:s.title,i,first:-1,last:-1}));
+const SECI=Object.fromEntries(SECS.map(s=>[s.id,s.i]));
+const SENTS=[],PH=[];
+D.sents.forEach((s,si)=>{
+const sec=SECI[s.sec],o={id:s.id,si,sec,hs:s.hs,pids:[]};
+if(SECS[sec].first<0)SECS[sec].first=si;
+SECS[sec].last=si;
+s.ph.forEach((p,k)=>{
+const pid=s.id+'#'+k;
+PH.push({pid,si,k,gi:PH.length,mean:p.p,t:p.t,text:p.t.map(t=>t[0]).join(' '),syl:p.t.reduce((a,t)=>a+t[0].length,0)});
+o.pids.push(pid);
+});
+SENTS.push(o);
+});
+const PHM=Object.fromEntries(PH.map(p=>[p.pid,p]));
+const nth=si=>si-SECS[SENTS[si].sec].first+1;
+const secLen=sec=>SECS[sec].last-SECS[sec].first+1;
+const markTo=(s,m)=>[...s].map((c,j)=>m[j]==='1'?'<span class="to">'+c+'</span>':c).join('');
+const dokHTML=p=>p.t.map(t=>markTo(t[0],t[2])).join(' ');
+const wonHTML=p=>p.t.map(t=>markTo(t[1],t[2])).join(' ');
+const firstHTML=p=>p.t.map(t=>t[0][0]+'·'.repeat(t[0].length-1)).join(' ');
+const secLabel=i=>SECS[i].id;
+const rangeLabel=(a,b)=>a===b?secLabel(a):secLabel(a)+'~'+secLabel(b);
+$('#cnt').textContent=SENTS.length+'문장 · '+PH.length+'구절';
+
+/* ───────── 상태와 저장 ───────── */
+const DEF_SET={rate:1,voice:'buttery',eng:'auto',webVoice:'',follow:1.3,auto:true,won:false,hs:false,jm:0,jk:2};
+let S={v:1,at:0,rec:{},hist:[],set:{...DEF_SET},run:null,mode:'sent',a:0,b:SECS.length-1,sum:null};
+const clampSec=(x,d)=>Number.isInteger(x)&&x>=0&&x<SECS.length?x:d;
+function validRun(r){
+if(!r||!Array.isArray(r.units)||!r.units.length||!['sent','full','more','most','jump'].includes(r.mode))return false;
+if(!(r.ui>=0&&r.ui<r.units.length)||!(r.step>=1&&r.step<=(r.mode==='jump'?3:6)))return false;
+return r.units.every(u=>u.type==='sent'?SENTS[u.si]!=null:u.type==='full'?SECS[u.a]&&SECS[u.b]:u.type==='win'?!!PHM[u.pid]:u.type==='jump'?SENTS[u.c]!=null&&Array.isArray(u.t)&&u.t.length>0&&u.t.every(si=>SENTS[si]!=null):false);
+}
+function normalize(x){
+const o={v:1,at:+x.at||0,rec:{},hist:[],set:{...DEF_SET,...(x.set&&typeof x.set==='object'?x.set:{})},run:null,mode:['full','jump'].includes(x.mode)?x.mode:'sent',a:clampSec(x.a,0),b:clampSec(x.b,SECS.length-1),sum:null};
+if(x.rec&&typeof x.rec==='object')for(const[k,r]of Object.entries(x.rec))if(PHM[k]&&r&&typeof r==='object')o.rec[k]={n:+r.n||0,c:+r.c||0,h:+r.h||0,t:+r.t||0,ok:!!r.ok,l:Array.isArray(r.l)?r.l.slice(-8):[]};
+if(Array.isArray(x.hist))o.hist=x.hist.filter(h=>h&&typeof h==='object').slice(-150);
+if(validRun(x.run))o.run=x.run;
+if(x.sum&&Array.isArray(x.sum.stuck))o.sum=x.sum;
+if(![0.8,1,1.2].includes(+o.set.rate))o.set.rate=1;
+if(!['buttery','airy','glassy','rounded'].includes(o.set.voice))o.set.voice='buttery';
+if(![1,1.3,1.6,2].includes(+o.set.follow))o.set.follow=1.3;
+o.set.jm=[0,4,5,6,7,8].includes(+o.set.jm)?+o.set.jm:0;
+o.set.jk=[1,2,3].includes(+o.set.jk)?+o.set.jk:2;
+if(o.b<o.a)[o.a,o.b]=[o.b,o.a];
+return o;
+}
+try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x&&x.v===1)S=normalize(x);}catch(e){}
+let UI={tab:'learn',scHide:false,scWon:false,scHs:false,scFrom:0,scUnit:'ph',lp:false,lpA:null,lpB:null,lpN:0};
+try{UI={...UI,...JSON.parse(localStorage.getItem(UIKEY)||'{}')};}catch(e){}
+if(!['sent','ph'].includes(UI.scUnit))UI.scUnit='ph';
+UI.lp=!!UI.lp;
+if(!PHM[UI.lpA])UI.lpA=null;
+if(!UI.lpA||!PHM[UI.lpB])UI.lpB=null;
+if(![0,2,3,5,10].includes(+UI.lpN))UI.lpN=0;
+const saveUI=()=>{try{localStorage.setItem(UIKEY,JSON.stringify(UI))}catch(e){}};
+const SYNC={ref:null,writing:false,again:false,timer:0,last:'',dirty:false,state:'local'};
+function save(remote){
+S.at=Date.now();
+try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+SYNC.dirty=true;
+if(remote&&SYNC.ref){clearTimeout(SYNC.timer);SYNC.timer=setTimeout(pushRemote,900);}
+}
+async function pushRemote(){
+if(!SYNC.ref)return;
+if(SYNC.writing){SYNC.again=true;return;}
+SYNC.writing=true;
+const json=JSON.stringify(S);
+try{await SYNC.ref.set({v:1,at:S.at,json});SYNC.last=json;SYNC.dirty=false;setSync('acct');}
+catch(e){setSync('err');if(e&&e.code==='unavailable')setTimeout(pushRemote,1500+Math.random()*1500);}
+finally{SYNC.writing=false;if(SYNC.again){SYNC.again=false;pushRemote();}}
+}
+function setSync(s){SYNC.state=s;const el=$('#syncline');if(el)el.textContent=syncText();}
+function syncText(){return{acct:'내 계정에 저장됩니다. 다른 기기에서 열어도 이어집니다.',wait:'계정 저장소에 연결하는 중입니다.',slow:'계정 저장소 응답이 늦습니다. 이 기기에는 저장되고 있습니다.',err:'계정 저장소에 쓰지 못했습니다. 이 기기에만 저장되고 있습니다.',local:'이 기기의 브라우저에만 저장됩니다.'}[SYNC.state];}
+async function initRemote(){
+const use=window.claude&&window.claude.use;
+if(typeof use!=='function')return;
+let db=null,user=null;
+try{[db,user]=await Promise.all([use('db'),use('user')]);}catch(e){return;}
+if(!db||!user)return;
+let id=null;
+try{id=await user.id();}catch(e){}
+if(!id)return;
+try{SYNC.ref=db.doc('data/users/'+id+'/amsong');}catch(e){SYNC.ref=null;return;}
+setSync('wait');
+const t=setTimeout(()=>{if(SYNC.state==='wait')setSync('slow');},10000);
+SYNC.ref.onSnapshot(snap=>{clearTimeout(t);onRemote(snap);},()=>{clearTimeout(t);setSync('err');});
+}
+function onRemote(snap){
+if(snap.metadata&&snap.metadata.hasPendingWrites)return;
+setSync('acct');
+if(!snap.exists){if(S.at>0)pushRemote();return;}
+const d=snap.data()||{};
+const json=typeof d.json==='string'?d.json:'';
+if(!json||json===SYNC.last)return;
+let r=null;
+try{r=JSON.parse(json);}catch(e){return;}
+if(!r||r.v!==1)return;
+const rAt=+d.at||+r.at||0;
+if(SYNC.dirty&&S.at>rAt){pushRemote();return;}
+const keep=S.run&&P.phase!=='idle'&&P.phase!=='paused'?S.run:null;
+S=normalize(r);
+if(keep)S.run=keep;
+SYNC.last=json;SYNC.dirty=!!keep;
+try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+if(!S.run&&P.phase!=='idle'){P.phase='idle';}
+renderAll();
+}
+
+/* ───────── 기록: More / Most ───────── */
+function cls(pid){const r=S.rec[pid];if(!r||!r.n)return'';if(r.ok)return'ok';return r.n>=2?'most':'more';}
+const need=r=>r.n>=2?3:2;
+function applyResults(res){
+const prev={},now=Date.now();
+for(const[pid,x]of Object.entries(res)){
+const old=S.rec[pid];
+if(!x.stuck&&!old)continue;
+prev[pid]=old?JSON.parse(JSON.stringify(old)):null;
+const r=old?{...old,l:[...(old.l||[])]}:{n:0,c:0,h:0,t:0,ok:false,l:[]};
+if(x.stuck){r.n++;r.c=0;r.ok=false;r.h=x.h;}
+else{r.c++;if(r.c>=need(r))r.ok=true;}
+r.l=[...r.l,x.stuck?1:0].slice(-8);r.t=now;
+S.rec[pid]=r;
+}
+return prev;
+}
+function revert(prev){for(const[pid,r]of Object.entries(prev||{})){if(r)S.rec[pid]=r;else delete S.rec[pid];}}
+const listOf=k=>PH.filter(p=>cls(p.pid)===k).map(p=>p.pid);
+
+/* ───────── 음성 ───────── */
+const TTS={kind:'none',rec:null,recInfo:'',recBroken:false,recFin:null,claude:null,webOK:false,webAPI:false,anyVoices:0,broken:false,cut:false,unlockPending:false,voices:[],tok:0,cb:null,keep:null,silent:0,used:false,checking:true};
+const isKo=v=>/^ko([-_]|$)/i.test(v.lang||'')||/korean|한국/i.test(v.name||'');
+function allVoices(){try{return speechSynthesis.getVoices()||[];}catch(e){return[];}}
+function initWeb(){
+if(!window.speechSynthesis||typeof window.SpeechSynthesisUtterance!=='function')return;
+TTS.webAPI=true;
+const load=()=>{const all=allVoices(),v=all.filter(isKo),ok=!TTS.broken&&(v.length>0||all.length===0);if(v.length===TTS.voices.length&&all.length===TTS.anyVoices&&ok===TTS.webOK)return;TTS.voices=v;TTS.anyVoices=all.length;TTS.webOK=ok;pickKind();if(UI.tab==='log')renderLog();};
+load();
+try{speechSynthesis.addEventListener('voiceschanged',load);}catch(e){try{speechSynthesis.onvoiceschanged=load;}catch(e2){}}
+setTimeout(load,1200);setTimeout(load,4000);
+}
+async function initClaudeTTS(){
+const use=window.claude&&window.claude.use;
+let t=null;
+if(typeof use==='function'){try{t=await use('tts');}catch(e){}}
+TTS.checking=false;
+if(!t){renderVoice();if(UI.tab==='learn')renderCtrl();return;}
+TTS.claude=t;
+try{t.onLine(x=>{const cb=TTS.cb;if(!cb||!x)return;const[k,i]=String(x.id||'').split(':');if(+k===cb.tok&&cb.on)cb.on(+i);});}catch(e){}
+if(!TTS.used||TTS.kind==='none')pickKind();else renderVoice();
+if(UI.tab==='log')renderLog();
+}
+function pickKind(){
+const e=S.set.eng;
+const recOK=!!TTS.rec&&!TTS.recBroken;
+const k=e==='rec'&&recOK?'rec':e==='web'&&TTS.webOK?'web':e==='claude'&&TTS.claude?'claude':recOK?'rec':TTS.claude?'claude':TTS.webOK?'web':'none';
+if(k!==TTS.kind){if(TTS.kind!=='none')stopTTS();TTS.kind=k;if(UI.tab==='learn'&&(!S.run||P.phase==='paused'||P.phase==='idle'))renderCtrl();}
+renderVoice();
+}
+function renderVoice(){
+const p=$('#vpill');
+p.classList.toggle('on',TTS.kind!=='none');
+p.querySelector('span').textContent=TTS.kind==='rec'?'녹음 음성':TTS.kind==='claude'?'Claude 음성':TTS.kind==='web'?'기기 음성':TTS.checking?'음성 확인 중':'음성 없음';
+p.title='눌러서 소리 확인';
+}
+function webVoice(){const vs=TTS.voices;if(!vs.length)return null;return vs.find(v=>v.name===S.set.webVoice)||vs.find(v=>/google/i.test(v.name))||vs.find(v=>/yuna|유나|premium|enhanced|natural|neural/i.test(v.name))||vs[0];}
+function hush(){TTS.tok++;TTS.cb=null;clearTimeout(TTS.silent);TTS.cut=false;try{if(!AUD.paused)AUD.pause();}catch(e){}if(TTS.recFin){const f=TTS.recFin;TTS.recFin=null;f('stopped');}if(TTS.webAPI){try{if((speechSynthesis.speaking||speechSynthesis.pending)&&!TTS.unlockPending){speechSynthesis.cancel();TTS.cut=true;}}catch(e){}}}
+const AUD=new Audio();AUD.preload='auto';try{AUD.preservesPitch=true;AUD.webkitPreservesPitch=true;}catch(e){}
+const SILENT='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';
+let audUnl=false;
+function unlockAud(){if(audUnl||!TTS.rec||!AUD.paused)return;audUnl=true;try{AUD.src=SILENT;const pr=AUD.play();if(pr&&pr.catch)pr.catch(e=>{if(e&&e.name==='NotAllowedError')audUnl=false;});}catch(e){audUnl=false;}}
+['touchend','click'].forEach(t=>document.addEventListener(t,unlockAud,{capture:true,passive:true}));
+async function initRec(){
+try{
+const r=await fetch('audio/manifest.json',{cache:'no-cache'});
+if(!r.ok)return;
+const m=await r.json();
+if(!m||!m.items||typeof m.items!=='object')return;
+const items={};
+for(const p of PH){const it=m.items[p.pid];if(!it||typeof it.f!=='string'||!/^audio\/[A-Za-z0-9_.-]+\.(mp3|m4a|ogg|wav)$/.test(it.f))return;items[p.pid]={f:it.f,d:+it.d||0};}
+TTS.rec=items;TTS.recInfo=typeof m.voice==='string'?m.voice.slice(0,80):'';
+pickKind();if(UI.tab==='log')renderLog();
+}catch(e){}
+}
+function playRec(lines,tok){
+return new Promise(res=>{
+let i=0,done=false,armed=false;
+const cleanup=()=>{AUD.removeEventListener('ended',onEnd);AUD.removeEventListener('error',onErr);AUD.removeEventListener('pause',onPause);AUD.removeEventListener('playing',onPlaying);if(TTS.recFin===fin)TTS.recFin=null;};
+const fin=v=>{if(done)return;done=true;cleanup();res(v);};
+const onPlaying=()=>{armed=true;};
+const onEnd=()=>{armed=false;if(tok!==TTS.tok)return fin('stopped');i++;if(i>=lines.length)return fin('done');TTS.silent=setTimeout(next,220);};
+const onErr=()=>{if(tok!==TTS.tok)return fin('stopped');if(AUD.src===SILENT)return;fin({error:'audio'});};
+const onPause=()=>{if(!armed||tok!==TTS.tok||AUD.ended)return;fin('paused');};
+const next=()=>{
+if(tok!==TTS.tok)return fin('stopped');
+const it=TTS.rec[lines[i].pid];
+if(!it){i++;if(i>=lines.length)return fin('done');return next();}
+armed=false;
+try{AUD.defaultPlaybackRate=S.set.rate;}catch(e){}
+AUD.src=it.f;AUD.playbackRate=S.set.rate;
+if(TTS.cb&&TTS.cb.on)TTS.cb.on(i);
+const pr=AUD.play();
+if(pr&&pr.catch)pr.catch(e=>{if(tok!==TTS.tok)return fin('stopped');if(e&&e.name==='AbortError')return;fin({error:e&&e.name==='NotAllowedError'?'blocked':'audio'});});
+};
+AUD.addEventListener('ended',onEnd);AUD.addEventListener('error',onErr);AUD.addEventListener('pause',onPause);AUD.addEventListener('playing',onPlaying);
+TTS.recFin=fin;
+next();
+});
+}
+let unl=false;
+function unlockWeb(){if(unl||!TTS.webAPI)return;unl=true;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;u.lang='ko-KR';TTS.unlockPending=true;u.onend=u.onerror=()=>{TTS.unlockPending=false;};speechSynthesis.speak(u);setTimeout(()=>{TTS.unlockPending=false;},1500);}catch(e){TTS.unlockPending=false;}}
+['touchend','click'].forEach(t=>document.addEventListener(t,unlockWeb,{capture:true,passive:true}));
+function stopTTS(){hush();if(TTS.claude){try{const r=TTS.claude.stop();if(r&&r.catch)r.catch(()=>{});}catch(e){}}}
+function play(lines,on){
+hush();
+const tok=TTS.tok;
+TTS.cb={tok,on};TTS.used=true;
+if(TTS.kind==='rec')return playRec(lines,tok).then(r=>{if(r&&r.error==='audio'&&tok===TTS.tok){TTS.recBroken=true;pickKind();toast('녹음 파일을 불러오지 못해 다른 음성으로 읽습니다.');return'retry';}return r;});
+if(TTS.kind==='claude')return playClaude(lines,tok);
+if(TTS.kind==='web')return playWeb(lines,tok).then(r=>{if(r&&r.error==='no-start'&&tok===TTS.tok){TTS.broken=true;TTS.webOK=false;pickKind();toast('기기 음성이 나오지 않아 글자 강조로 안내합니다. 위쪽 음성 표시를 누르면 해결 방법이 나옵니다.');return'retry';}return r;});
+return playSilent(lines,tok);
+}
+async function playClaude(lines,tok){
+const arr=lines.map((l,i)=>({text:l.text,id:tok+':'+i,language:'ko',voice:S.set.voice,rate:S.set.rate}));
+for(let n=0;;n++){
+try{await TTS.claude.speak(arr);return tok===TTS.tok?'done':'stopped';}
+catch(e){
+if(tok!==TTS.tok)return'stopped';
+const c=e&&e.code;
+if((c==='rate_limited'||c==='busy')&&n<3){toast('음성 요청이 잠시 막혀 기다렸다가 다시 읽습니다.');await sleep(1500*(n+1));if(tok!==TTS.tok)return'stopped';continue;}
+if(c==='not_granted'){TTS.claude=null;pickKind();toast('Claude 음성이 꺼져 있어 다른 방법으로 읽습니다.');return'retry';}
+if(c==='viewer_stopped'||c==='stopped'||c==='interrupted'||c==='cancelled'||c==='canceled')return'paused';
+return{error:c||'error'};
+}
+}
+}
+function playWeb(lines,tok){
+return new Promise(res=>{
+let started=false,done=false,wd=0;
+const fin=v=>{if(done)return;done=true;clearTimeout(wd);res(v);};
+const v=webVoice();
+const us=lines.map((l,i)=>{
+const u=new SpeechSynthesisUtterance(l.text);
+u.lang=(v&&v.lang)||'ko-KR';if(v)u.voice=v;u.rate=S.set.rate;
+u.onstart=()=>{started=true;if(tok===TTS.tok&&TTS.cb&&TTS.cb.on)TTS.cb.on(i);};
+u.onend=()=>{if(tok!==TTS.tok)return fin('stopped');if(i===lines.length-1)fin('done');};
+u.onerror=ev=>{if(tok!==TTS.tok)return fin('stopped');const er=ev&&ev.error;if(er==='interrupted'||er==='canceled')return fin('paused');if(i===lines.length-1)fin(started?'done':{error:er||'error'});};
+return u;
+});
+TTS.keep=us;
+const speakAll=()=>{if(tok!==TTS.tok)return fin('stopped');try{speechSynthesis.resume();}catch(e){}us.forEach(u=>{try{speechSynthesis.speak(u);}catch(e){}});};
+wd=setTimeout(()=>{if(!started&&tok===TTS.tok)fin({error:'no-start'});},6000);
+if(TTS.cut)setTimeout(speakAll,90);else speakAll();
+});
+}
+const APP_URL='https://claude.ai/artifact/Sn194v6o6JVgS2dPCJkFVW';
+const openLink='<a class="btn" href="'+APP_URL+'" target="_blank" rel="noopener">브라우저에서 열기</a>';
+function vhelpHTML(state){
+const wv=webVoice();
+const name=TTS.kind==='rec'?'녹음 음성'+(TTS.recInfo?' ('+esc(TTS.recInfo)+')':''):TTS.kind==='claude'?'Claude 음성':TTS.kind==='web'?'기기 음성'+(wv?' ('+esc(wv.name)+')':''):'음성 없음';
+let body;
+if(state==='testing')body='<p><b>지금 음성: '+name+'</b> · 시험 문장을 읽는 중입니다.</p>';
+else if(TTS.kind==='none')body='<p><b>이 화면에서는 음성을 낼 수 없습니다.</b> 듣기 단계는 글자 강조로만 안내합니다.</p><ol><li>Claude 앱(특히 안드로이드) 안에서 열면 음성 기능이 없습니다.</li><li>휴대폰 브라우저(아이폰 Safari, 안드로이드 Chrome)나 컴퓨터 브라우저에서 이 페이지를 여세요. 컴퓨터 Chrome에서는 Claude 음성이 나옵니다.</li></ol>';
+else body='<p><b>지금 음성: '+name+'</b> · 방금 \''+(TTS.kind==='rec'?'공손추 문왈':'소리 확인, 공손추 문왈')+'\'이 들렸으면 정상입니다.</p><p>들리지 않았다면</p><ol>'+(TTS.kind==='rec'?'<li>기기 볼륨과 이어폰·블루투스 연결을 확인하세요.</li><li>아이폰은 옆면의 무음 스위치도 확인하세요.</li><li>그래도 안 들리면 기록 탭 설정에서 음성 엔진을 바꿔 보세요.</li>':TTS.kind==='web'?'<li>아이폰은 옆면의 무음 스위치를 끄고 볼륨을 올린 뒤 다시 들어 보세요. 무음 모드에서는 기기 음성이 나오지 않을 수 있습니다.</li><li>그래도 안 들리면 Claude 앱 대신 브라우저에서 여세요. 컴퓨터 Chrome에서는 Claude 음성이 나옵니다.</li>':'<li>기기 볼륨과 소리가 나가는 장치(이어폰·블루투스)를 확인하세요.</li><li>그래도 안 들리면 기록 탭의 설정에서 음성 엔진을 기기 음성으로 바꿔 보세요.</li>')+'</ol>';
+return body+'<div class="row"><button class="btn pri" type="button" data-act="vtest">'+IC.spk+'다시 들어 보기</button>'+openLink+'<span class="sp"></span><button class="btn ghost" type="button" data-act="vclose">닫기</button></div>';
+}
+async function soundTest(){
+if(S.run&&(P.phase==='tts'||P.phase==='timer'))pause();
+scStop();
+const box=$('#vhelp');box.hidden=false;box.innerHTML=vhelpHTML('testing');
+const line=[{text:'소리 확인. 공손추 문왈',syl:9,pid:PH[0].pid}];
+let r=await play(line,()=>{});
+if(r==='retry')r=await play(line,()=>{});
+box.innerHTML=vhelpHTML(r);
+}
+function playSilent(lines,tok){
+return new Promise(res=>{
+let i=0;
+const step=()=>{
+if(tok!==TTS.tok)return res('stopped');
+if(i>=lines.length)return res('done');
+if(TTS.cb&&TTS.cb.on)TTS.cb.on(i);
+const ms=lines[i].syl*300/S.set.rate+350;
+i++;TTS.silent=setTimeout(step,ms);
+};
+step();
+});
+}
+const linesOf=pids=>pids.map(pid=>({pid,text:PHM[pid].text,syl:PHM[pid].syl}));
+async function playSeq(pids,from,on,isLive){
+const groups=[];let g=null;
+pids.forEach((pid,i)=>{const si=PHM[pid].si;if(!g||g.si!==si){g={si,start:i,n:0};groups.push(g);}g.n++;});
+for(const x of groups){
+const end=x.start+x.n;
+if(end<=from)continue;
+const s0=Math.max(from,x.start),ids=pids.slice(s0,end);
+let res=await play(linesOf(ids),i=>on(s0+i));
+if(res==='retry'&&isLive())res=await play(linesOf(ids),i=>on(s0+i));
+if(!isLive())return'stopped';
+if(res!=='done')return res;
+if(TTS.kind==='rec'&&x!==groups[groups.length-1]){await sleep(450);if(!isLive())return'stopped';}
+}
+return'done';
+}
+
+/* ───────── 학습 진행 ───────── */
+const P={phase:'idle',tok:0,timer:0,pos:0,dur:0,left:0,hi:null};
+const STEPS=[null,{k:'듣기',me:0},{k:'따라 읽기',me:1},{k:'다시 듣기',me:0},{k:'암송',me:1},{k:'확인 듣기',me:0},{k:'따라 읽기',me:1}];
+const JSTEPS=[null,{k:'교수자 읽기',me:0},{k:'이어 암송',me:1},{k:'확인 듣기',me:0}];
+const isJump=R=>R?R.mode==='jump':S.mode==='jump';
+const stepsOf=R=>isJump(R)?JSTEPS:STEPS;
+const lastStep=R=>R.mode==='jump'?3:6;
+const unitOf=R=>R.units[R.ui];
+function view(u){
+if(u.type==='jump'){const cue=SENTS[u.c].pids,tg=u.t.flatMap(si=>SENTS[si].pids);return{pids:[...cue,...tg],hide:new Set(tg),cue:null,target:null,full:false,cuePids:cue,tPids:tg};}
+if(u.type==='sent'){const s=SENTS[u.si];return{pids:s.pids,hide:new Set(s.pids),cue:null,target:null,full:false};}
+if(u.type==='full'){const pids=[];for(let si=SECS[u.a].first;si<=SECS[u.b].last;si++)pids.push(...SENTS[si].pids);return{pids,hide:new Set(pids),cue:null,target:null,full:true};}
+const p=PHM[u.pid],pv=PH[p.gi-1],nx=PH[p.gi+1];
+return{pids:[pv&&pv.pid,p.pid,nx&&nx.pid].filter(Boolean),hide:new Set([p.pid,nx&&nx.pid].filter(Boolean)),cue:pv?pv.pid:null,target:p.pid,full:false};
+}
+const stuckOf=m=>m&&m.o!=null?!!m.o:!!(m&&m.h>0);
+function newRun(mode,opt){
+const R={mode,ui:0,step:1,marks:{},applied:null,saw4:false,dur:0,res:{},t0:Date.now(),id:Math.random().toString(36).slice(2,9)};
+if(mode==='sent'){R.a=opt.a;R.b=opt.b;R.units=[];for(let si=SECS[opt.a].first;si<=SECS[opt.b].last;si++)R.units.push({type:'sent',si});}
+else if(mode==='full'){R.a=opt.a;R.b=opt.b;R.units=[{type:'full',a:opt.a,b:opt.b}];}
+else if(mode==='jump'){R.a=opt.a;R.b=opt.b;R.units=jumpUnits(SECS[opt.a].first,SECS[opt.b].last,+S.set.jm||0,+S.set.jk||2);}
+else R.units=opt.pids.map(pid=>({type:'win',pid}));
+R.label=mode==='sent'?'문장마다 · '+rangeLabel(R.a,R.b):mode==='full'?'전체 구술 · '+rangeLabel(R.a,R.b):mode==='jump'?'건너뛰기 구술 · '+rangeLabel(R.a,R.b):mode==='more'?'More 추가 학습':'Most 추가 학습';
+return R;
+}
+/* 건너뛰기 구술: 직전 문장 n 다음에 n+m번째 문장(c)을 음성이 읽고, 학습자가 c+1~c+k를 외운다. m=0이면 회마다 4~8 무작위 */
+function jumpUnits(lo,hi,m,k){
+const out=[];let n=lo-1;
+for(;;){
+const room=hi-n-1;if(room<1)break;
+let mm=m||4+Math.floor(Math.random()*5);
+if(mm>room){if(out.length)break;mm=room;}
+const c=n+mm,t=[];for(let j=1;j<=k&&c+j<=hi;j++)t.push(c+j);
+out.push({type:'jump',c,t});n=t[t.length-1];
+}
+return out;
+}
+function startRun(R){
+stopAll();
+S.run=R;S.sum=null;P.pos=0;P.left=0;
+save(true);setTab('learn');go();
+}
+function stopAll(){P.tok++;clearInterval(P.timer);stopTTS();hilite(null);scStop();}
+function go(){
+const R=S.run;if(!R)return;
+const tok=++P.tok;
+clearInterval(P.timer);
+const v=view(unitOf(R)),st=R.step;
+if(R.mode==='jump'){goJump(R,v,st,tok);return;}
+if(st===4)R.saw4=true;
+renderLearn();
+if(st===1||st===3||st===5){
+P.phase='tts';renderCtrl();
+const from=Math.min(P.pos||0,v.pids.length-1),t0=performance.now();
+playSeq(v.pids,from,i=>{if(tok!==P.tok)return;P.pos=i;hilite(v.pids[i]);},()=>tok===P.tok).then(res=>{
+if(tok!==P.tok)return;
+hilite(null);
+if(res==='paused'){P.phase='paused';renderCtrl();return;}
+if(res&&res.error){P.phase='paused';renderCtrl();toast(res.error==='blocked'?'휴대폰이 자동 재생을 막았습니다. 계속을 누르면 이어서 재생합니다.':'음성을 재생하지 못했습니다('+res.error+'). 계속을 누르면 다시 시도합니다.');return;}
+if(res!=='done')return;
+if(from===0)R.dur=(performance.now()-t0)/1000;
+P.pos=0;
+if(st===5){P.phase='wait';renderCtrl();return;}
+step(st+1,true);
+});
+}else if(st===2||st===6){
+P.phase='timer';
+if(!(P.left>0)){P.dur=followSec(v);P.left=P.dur;}
+renderCtrl();runTimer(tok);
+}else{
+P.phase='wait';renderCtrl();
+if(R.mode==='most'&&v.cue&&TTS.kind!=='none'&&!R.cued){R.cued=true;playCue(v.cue);}
+}
+}
+function goJump(R,v,st,tok){
+if(st>=2)R.saw4=true;
+if(st===3)R.jchk=true;
+renderLearn();
+if(st===2){P.phase='wait';renderCtrl();return;}
+P.phase='tts';renderCtrl();
+const ids=st===1?v.cuePids:v.tPids,from=Math.min(P.pos||0,ids.length-1);
+playSeq(ids,from,i=>{if(tok!==P.tok)return;P.pos=i;hilite(ids[i]);},()=>tok===P.tok).then(res=>{
+if(tok!==P.tok)return;
+hilite(null);
+if(res==='paused'){P.phase='paused';renderCtrl();return;}
+if(res&&res.error){P.phase='paused';renderCtrl();toast(res.error==='blocked'?'휴대폰이 자동 재생을 막았습니다. 계속을 누르면 이어서 재생합니다.':'음성을 재생하지 못했습니다('+res.error+'). 계속을 누르면 다시 시도합니다.');return;}
+if(res!=='done')return;
+P.pos=0;
+if(st===1){step(2,true);return;}
+P.phase='wait';renderCtrl();
+});
+}
+function estSec(v){return v.pids.reduce((a,pid)=>a+(TTS.kind==='rec'&&TTS.rec[pid]&&TTS.rec[pid].d?TTS.rec[pid].d+.25:PHM[pid].syl*.3+.35),0)/S.set.rate;}
+function followSec(v){const R=S.run;return Math.max(4,(R.dur>0?R.dur:estSec(v))*S.set.follow);}
+function runTimer(tok){
+let last=performance.now();
+paintTimer();
+P.timer=setInterval(()=>{
+if(tok!==P.tok){clearInterval(P.timer);return;}
+const now=performance.now();P.left=Math.max(0,P.left-(now-last)/1000);last=now;
+paintTimer();
+if(P.left<=0){clearInterval(P.timer);if(S.set.auto)advance();else{P.phase='wait';renderCtrl();}}
+},200);
+}
+function paintTimer(){const b=$('#tbar'),t=$('#tleft');if(b)b.style.width=Math.min(100,100*(1-P.left/(P.dur||1)))+'%';if(t)t.textContent=fmt(P.left);}
+const fmt=s=>{s=Math.ceil(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');};
+function advance(){const R=S.run;if(!R)return;if(R.step===lastStep(R))nextUnit();else step(R.step+1);}
+function step(n,auto){
+const R=S.run;if(!R)return;
+if(n<1)n=1;
+if(n>lastStep(R)){nextUnit();return;}
+if(R.mode!=='jump'&&n===6&&R.saw4&&R.step>=4)commit();
+P.tok++;clearInterval(P.timer);stopTTS();hilite(null);
+R.step=n;P.pos=0;P.left=0;R.cued=false;
+save(false);go();
+}
+function commit(){
+const R=S.run,v=view(unitOf(R));
+if(R.applied)revert(R.applied);
+const res={};
+const only=R.mode==='jump'&&!R.jchk;   // 확인 듣기 없이 넘기면 도움말·표시로 막힌 구절만 기록하고 통과는 세지 않는다
+for(const pid of v.hide){const m=R.marks[pid]||{},st=stuckOf(m);if(only&&!st)continue;res[pid]={stuck:st,h:m.h||0};}
+R.applied=applyResults(res);
+R.res[R.ui]={n:v.hide.size,stuck:Object.keys(res).filter(p=>res[p].stuck)};
+save(true);renderCounts();
+}
+function nextUnit(){
+const R=S.run;if(!R)return;
+if(R.saw4)commit();
+P.tok++;clearInterval(P.timer);stopTTS();hilite(null);
+if(R.ui+1>=R.units.length){finish();return;}
+R.ui++;R.step=1;R.marks={};R.applied=null;R.saw4=false;R.jchk=false;R.dur=0;R.cued=false;P.pos=0;P.left=0;
+save(true);go();
+}
+function prevUnit(){
+const R=S.run;if(!R||R.ui===0)return;
+if(R.saw4)commit();
+P.tok++;clearInterval(P.timer);stopTTS();hilite(null);
+R.ui--;R.step=1;R.marks={};R.applied=null;R.saw4=false;R.jchk=false;R.dur=0;R.cued=false;P.pos=0;P.left=0;
+save(true);go();
+}
+function finish(){
+const R=S.run;if(!R)return;
+P.tok++;clearInterval(P.timer);stopTTS();hilite(null);
+const stuck=[...new Set(Object.values(R.res).flatMap(x=>x.stuck))];
+const checked=Object.values(R.res).reduce((a,x)=>a+x.n,0);
+const h={t:Date.now(),m:R.mode,lab:R.label,u:Object.keys(R.res).length,n:checked,s:stuck.length,min:Math.round((Date.now()-R.t0)/60000)};
+if(checked)S.hist.push(h);
+S.hist=S.hist.slice(-150);
+S.sum={...h,stuck,mode:R.mode,a:R.a,b:R.b,units:R.mode==='sent'||R.mode==='full'?R.units:null};
+S.run=null;P.phase='idle';P.pos=0;P.left=0;
+save(true);renderAll();window.scrollTo({top:0});
+}
+function pause(){if(!S.run)return;P.tok++;clearInterval(P.timer);stopTTS();hilite(null);P.phase='paused';renderCtrl();save(false);}
+function playCue(pid){
+const R=S.run,tok=P.tok;
+play(linesOf([pid]),()=>{}).then(()=>{if(tok!==P.tok)return;});
+}
+function hilite(pid){
+if(P.hi){P.hi.classList.remove('cur');P.hi=null;}
+if(!pid)return;
+const el=$('#card [data-pid="'+pid+'"]');
+if(!el)return;
+el.classList.add('cur');P.hi=el;
+const r=el.getBoundingClientRect(),vh=window.innerHeight;
+if(r.top<70||r.bottom>vh-190)el.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+}
+function hint(pid){const R=S.run;if(!R||R.step!==(R.mode==='jump'?2:4))return;const m=R.marks[pid]||(R.marks[pid]={h:0,o:null});if(m.h<4)m.h++;m.o=null;const el=$('#card .bar[data-pid="'+pid+'"]');if(el)el.outerHTML=barHTML(pid);save(false);}
+function toggleMark(pid){const R=S.run;if(!R||R.step!==(R.mode==='jump'?3:5))return;const m=R.marks[pid]||(R.marks[pid]={h:0,o:null});const want=!stuckOf(m);m.o=want===((m.h||0)>0)?null:want;const el=$('#card button.ph[data-pid="'+pid+'"]');if(el)el.outerHTML=checkHTML(pid,view(unitOf(R)));save(false);}
+
+/* ───────── 그리기: 학습 ───────── */
+const INS={
+1:'음성이 읽습니다. 독음과 현토(붉은 글자)를 눈으로 따라가세요.',
+2:'독음과 현토를 보며 소리 내어 따라 읽으세요.',
+3:'한 번 더 듣고 외울 준비를 합니다.',
+4:'글을 가렸습니다. 소리 내어 외우고, 막히는 구절은 막대를 눌러 도움말을 여세요. 뜻 → 첫 글자 → 원문 → 독음 순서로 한 단계씩 열립니다.',
+5:'음성과 대조하세요. 도움말을 연 구절은 막힘으로 기록됩니다. 도움말 없이 틀리게 외운 구절(현토 포함)은 눌러서 표시하고, 잘못 눌렀으면 다시 누르세요.',
+6:'마지막으로 보며 따라 읽고 마무리합니다.'};
+const INS4={more:'앞 구절(흐린 글자)이 단서입니다. 이어서 가린 구절을 외우고, 막히면 막대를 눌러 도움말을 여세요.',most:'앞 구절을 소리로만 들려 드립니다. 이어서 가린 구절을 외우고, 막히면 막대를 눌러 도움말을 여세요.'};
+function renderTrack(){
+const R=S.run,cur=R?R.step:1;
+$('#track').classList.toggle('j3',isJump(R));
+$('#track').innerHTML=stepsOf(R).slice(1).map((s,i)=>{const n=i+1;return'<li><button type="button" class="'+(s.me?'me':'tts')+(n===cur&&(R&&P.phase!=='idle')?' cur':'')+(R&&n<cur?' past':'')+'" data-step="'+n+'" aria-label="'+n+'단계 '+s.k+'"'+(R?'':' disabled')+'><b>'+n+'</b><span class="k">'+s.k+'</span></button></li>';}).join('');
+}
+function cardHead(R,v){
+const u=R?unitOf(R):null;
+let sid,ttl,pos;
+if(!R){const s=SENTS[SECS[S.a].first];sid=SECS[S.a].id;ttl=SECS[S.a].title;pos=S.mode==='full'?rangeLabel(S.a,S.b)+' · '+rangeCount(S.a,S.b)+'문장':'문장 1/'+secLen(S.a)+' · '+rangeCount(S.a,S.b)+'문장 중 1';void s;}
+else if(u.type==='full'){sid=rangeLabel(u.a,u.b);ttl='';pos=rangeCount(u.a,u.b)+'문장 · '+v.pids.length+'구절';}
+else{const si=u.type==='sent'?u.si:PHM[u.pid].si,s=SENTS[si];sid=SECS[s.sec].id;ttl=SECS[s.sec].title;pos=u.type==='sent'?'문장 '+nth(si)+'/'+secLen(s.sec):'문장 '+nth(si)+'의 '+(PHM[u.pid].k+1)+'번째 구절';}
+const hideTools=R&&R.step===4;
+return'<div class="ch"><span class="sid">'+esc(sid)+'</span>'+(ttl&&!hideTools?'<span class="stt">'+esc(ttl)+'</span>':'')+'<span class="pos">'+esc(pos)+'</span><span class="tg"><button type="button" class="mini" data-act="won" aria-pressed="'+S.set.won+'"'+(hideTools?' disabled':'')+'>원문</button><button type="button" class="mini" data-act="hs" aria-pressed="'+S.set.hs+'"'+(hideTools?' disabled':'')+'>해석</button></span></div>';
+}
+const rangeCount=(a,b)=>SECS[b].last-SECS[a].first+1;
+function textHTML(v,mode){
+const R=S.run;let html='',lastSec=-1,lastSi=-1;
+const blocks=[];
+for(const pid of v.pids){const si=PHM[pid].si;if(si!==lastSi){blocks.push({si,pids:[]});lastSi=si;}blocks[blocks.length-1].pids.push(pid);}
+for(const b of blocks){
+const s=SENTS[b.si];
+if(v.full&&s.sec!==lastSec){lastSec=s.sec;html+='<h3 class="u-sec"><span class="sid">'+SECS[s.sec].id+'</span>'+(mode==='hide'?'':'<span class="stt">'+esc(SECS[s.sec].title)+'</span>')+'</h3>';}
+html+='<p class="txt">'+b.pids.map(pid=>{
+if(mode==='hide'&&v.hide.has(pid))return barHTML(pid);
+if(mode==='hide'&&pid===v.cue&&R&&R.mode==='most'&&TTS.kind!=='none')return'<button type="button" class="cuebtn" data-act="cue" data-pid="'+pid+'">'+IC.spk+'앞 구절 다시 듣기</button>';
+if(mode==='check'&&v.hide.has(pid))return checkHTML(pid,v);
+let ex=cls(pid);if(pid===v.target)ex+=' tgt';if(pid===v.cue)ex+=' cue';
+return'<span class="ph '+ex+'" data-pid="'+pid+'">'+dokHTML(PHM[pid])+'</span>';
+}).join(' ')+'</p>';
+if(mode!=='hide'&&S.set.won)html+='<p class="won">'+b.pids.map(pid=>wonHTML(PHM[pid])).join(' &nbsp;')+'</p>';
+if(mode!=='hide'&&S.set.hs&&(v.full||v.target==null||b.pids.includes(v.target)))html+='<div class="note"><b>해석</b> '+esc(s.hs)+'</div>';
+}
+return html;
+}
+function barHTML(pid){
+const R=S.run,p=PHM[pid],m=(R&&R.marks[pid])||{h:0},h=m.h||0;
+let inner='';
+if(h>=1)inner+='<span class="hv"><em>뜻</em>'+esc(p.mean)+'</span>';
+if(h>=2)inner+='<span class="hv ser"><em>첫 글자</em>'+firstHTML(p)+'</span>';
+if(h>=3)inner+='<span class="hv ser"><em>원문</em>'+wonHTML(p)+'</span>';
+if(h>=4)inner+='<span class="hv ser"><em>독음</em>'+dokHTML(p)+'</span>';
+const tag=h?'<span class="hn">도움말 '+h+'/4'+(h<4?' · 한 번 더 누르면 다음 단계':'')+'</span>':'';
+return'<button type="button" class="bar'+(h?' open':'')+'" data-act="hint" data-pid="'+pid+'" style="--w:'+p.syl+'" aria-label="가린 구절. 누르면 도움말 '+Math.min(4,h+1)+'단계">'+inner+tag+'</button>';
+}
+function checkHTML(pid,v){
+const R=S.run,m=R.marks[pid]||{},st=stuckOf(m),h=m.h||0;
+let bd='';
+if(h)bd+='<span class="bd'+(st?'':' o')+'">도움말 '+h+'</span>';
+else if(st)bd+='<span class="bd">막힘</span>';
+let ex=cls(pid);if(pid===v.target)ex+=' tgt';
+return'<button type="button" class="ph chk '+ex+(st?' stuck':'')+'" data-act="mark" data-pid="'+pid+'" aria-pressed="'+st+'">'+dokHTML(PHM[pid])+bd+'</button>';
+}
+function renderLearn(){
+const R=S.run;
+$('#setup').hidden=!!R;
+$$('#setup .mode').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===S.mode));
+$('#jopts').hidden=S.mode!=='jump';$('#jm').value=String(S.set.jm);$('#jk').value=String(S.set.jk);
+$('#ra').value=S.a;$('#rb').value=S.b;
+$('#rinfo').textContent=rangeCount(S.a,S.b)+'문장 · '+rangePhrases(S.a,S.b)+'구절';
+const rh=$('#runh');
+rh.hidden=!R;
+if(R)rh.innerHTML='<span><b>'+esc(R.label)+'</b> <span class="mute">'+(R.units.length>1?(R.ui+1)+'/'+R.units.length+(R.mode==='sent'?'문장':R.mode==='jump'?'회':'구절'):'')+'</span></span><span class="row">'+(R.units.length>1?'<button class="mini" type="button" data-act="pu"'+(R.ui?'':' disabled')+'>이전</button><button class="mini" type="button" data-act="nu">다음</button>':'')+'<button class="mini" type="button" data-act="end">끝내기</button></span>';
+renderTrack();
+const card=$('#card');
+if(!R&&S.sum){card.innerHTML=sumHTML();$('#track').hidden=true;renderCtrl();return;}
+$('#track').hidden=false;
+if(!R){
+if(S.mode==='jump'){card.innerHTML=jumpIntro();renderCtrl();return;}
+const v=S.mode==='full'?view({type:'full',a:S.a,b:S.b}):view({type:'sent',si:SECS[S.a].first});
+card.innerHTML=cardHead(null,v)+textHTML(v,'show');renderCtrl();return;
+}
+if(R.mode==='jump'){card.innerHTML=jumpCard(R);P.hi=null;renderCtrl();return;}
+const v=view(unitOf(R)),st=R.step;
+card.innerHTML=cardHead(R,v)+textHTML(v,st===4?'hide':st===5?'check':'show');
+P.hi=null;
+renderCtrl();
+}
+const rangePhrases=(a,b)=>{let n=0;for(let si=SECS[a].first;si<=SECS[b].last;si++)n+=SENTS[si].pids.length;return n;};
+function jumpIntro(){
+const m=+S.set.jm,k=+S.set.jk;
+return'<div class="ch"><span class="sid">건너뛰기 구술</span><span class="pos">'+esc(rangeLabel(S.a,S.b))+' · '+rangeCount(S.a,S.b)+'문장</span></div><p class="lead" style="margin:4px 0 0">직전 문장이 n번째이면 음성이 '+(m?'n+'+m+'번째':'n+4~n+8번째 중 한')+' 문장을 읽습니다. 그 문장을 듣고 이어지는 '+k+'문장을 소리 내어 외운 뒤 다시 건너뜁니다. 외운 뒤에는 확인 듣기로 맞춰 볼 수 있습니다.</p>';
+}
+function jumpCard(R){
+const u=unitOf(R),v=view(u),st=R.step,show=st===3,cs=SENTS[u.c];
+let h='<div class="ch">'+(show?'<span class="sid">'+esc(cs.id)+' → '+u.t.map(si=>esc(SENTS[si].id)).join(' · ')+'</span><span class="stt">'+esc(SECS[cs.sec].title)+'</span>':'<span class="sid">건너뛰기 '+(R.ui+1)+'/'+R.units.length+'</span><span class="pos">이어서 '+u.t.length+'문장</span>')+
+'<span class="tg"><button type="button" class="mini" data-act="won" aria-pressed="'+S.set.won+'"'+(show?'':' disabled')+'>원문</button><button type="button" class="mini" data-act="hs" aria-pressed="'+S.set.hs+'"'+(show?'':' disabled')+'>해석</button></span></div>';
+h+='<div class="jcue"><p class="jlab">교수자가 읽은 문장</p>';
+if(!show&&TTS.kind!=='none')h+='<button type="button" class="cuebtn" data-act="jcue">'+IC.spk+'다시 듣기</button>';
+else h+='<p class="txt">'+cs.pids.map(pid=>'<span class="ph cue" data-pid="'+pid+'">'+dokHTML(PHM[pid])+'</span>').join(' ')+'</p>';
+h+='</div><p class="jlab">이어서 외울 '+u.t.length+'문장</p>';
+for(const si of u.t){
+const s=SENTS[si];
+h+='<p class="txt">'+s.pids.map(pid=>show?checkHTML(pid,v):barHTML(pid)).join(' ')+'</p>';
+if(show&&S.set.won)h+='<p class="won">'+s.pids.map(pid=>wonHTML(PHM[pid])).join(' &nbsp;')+'</p>';
+if(show&&S.set.hs)h+='<div class="note"><b>해석</b> '+esc(s.hs)+'</div>';
+}
+return h;
+}
+const JINS={1:'교수자처럼 음성이 한 문장을 읽습니다. 어느 문장인지 떠올리세요.',2:'들은 문장 다음부터 이어서 소리 내어 외우세요. 막히면 막대를 눌러 도움말을 여세요. 도움말을 연 구절은 막힘으로 기록됩니다.',3:'음성과 대조하세요. 도움말 없이 틀리게 외운 구절(현토 포함)은 눌러서 표시하고, 잘못 눌렀으면 다시 누르세요.'};
+function ctrlJump(R,c){
+const st=R.step,me=JSTEPS[st].me,ph=P.phase,last=R.ui+1>=R.units.length;
+let ins=JINS[st];if(TTS.kind==='none'&&!me)ins='음성 없이 진행합니다. 강조되는 구절을 눈으로 따라가세요.';
+const back='<button class="btn ghost" type="button" data-act="back" aria-label="이전 단계">'+IC.prev+'</button>';
+let btns;
+if(ph==='paused'||ph==='idle')btns='<button class="btn ghost" type="button" data-act="restart">'+IC.again+'이 단계 처음부터</button><span class="sp"></span><button class="btn pri" type="button" data-act="resume">'+IC.play+'계속</button>';
+else if(ph==='tts')btns=back+'<span class="sp"></span><button class="btn" type="button" data-act="pause">'+IC.pause+'멈춤</button><button class="btn" type="button" data-act="fwd">'+IC.next+'넘어가기</button>';
+else if(st===2)btns=back+'<span class="sp"></span><button class="btn" type="button" data-act="fwd">확인 듣기</button><button class="btn ver" type="button" data-act="nu">'+(last?'마치기':'다음 건너뛰기')+'</button>';
+else btns=back+'<button class="btn ghost" type="button" data-act="restart">'+IC.again+'다시 듣기</button><span class="sp"></span><button class="btn pri" type="button" data-act="fwd">'+(last?'기록하고 마치기':'기록하고 다음')+'</button>';
+c.innerHTML='<p class="ins'+(me?' me':'')+'"><b>'+'①②③'[st-1]+' '+JSTEPS[st].k+'</b> · '+ins+'</p><div class="row">'+btns+'</div>';
+renderTrack();
+}
+function renderCtrl(){
+const c=$('#ctrl'),R=S.run;
+if(R||S.sum)$('#notice').innerHTML='';
+if(!R){
+if(S.sum){c.innerHTML='';return;}
+$('#notice').innerHTML=TTS.kind==='none'&&!TTS.checking?'<div class="warn"><b>이 화면에서는 음성이 나오지 않습니다.</b> 휴대폰 브라우저나 컴퓨터 브라우저에서 열면 들을 수 있습니다. 듣기 단계는 글자 강조로 대신 안내합니다.<div class="row" style="margin-top:8px">'+openLink+'<button class="btn" type="button" data-act="vtest">'+IC.spk+'소리 확인</button></div></div>':'';
+c.innerHTML='<p class="ins">'+(S.mode==='jump'?'음성이 건너뛰어 읽은 문장 다음부터 이어서 외웁니다. 처음이면 소리부터 확인하세요.':'① 듣기부터 ⑥ 따라 읽기까지 차례로 진행합니다. 처음이면 소리부터 확인하세요.')+'</p><div class="row"><button class="btn" type="button" data-act="vtest">'+IC.spk+'소리 확인</button><span class="sp"></span><button class="btn pri" type="button" data-act="start">'+IC.play+(S.mode==='full'?'전체 구술 시작':S.mode==='jump'?'건너뛰기 시작':'문장마다 시작')+'</button></div>';
+return;
+}
+if(R.mode==='jump'){ctrlJump(R,c);return;}
+const st=R.step,me=STEPS[st].me,ph=P.phase;
+let ins=(st===4&&INS4[R.mode])||INS[st];
+if(TTS.kind==='none'&&!me)ins='음성 없이 진행합니다. 강조되는 구절을 눈으로 따라가세요.';
+let btns='';
+const back='<button class="btn ghost" type="button" data-act="back" aria-label="이전 단계">'+IC.prev+'</button>';
+if(ph==='paused'||ph==='idle')btns='<button class="btn ghost" type="button" data-act="restart">'+IC.again+'이 단계 처음부터</button><span class="sp"></span><button class="btn pri" type="button" data-act="resume">'+IC.play+'계속</button>';
+else if(ph==='tts')btns=back+'<span class="sp"></span><button class="btn" type="button" data-act="pause">'+IC.pause+'멈춤</button><button class="btn" type="button" data-act="fwd">'+IC.next+'건너뛰기</button>';
+else if(ph==='timer')btns=back+'<span class="tleft" id="tleft"></span><span class="sp"></span><button class="btn" type="button" data-act="pause">'+IC.pause+'멈춤</button><button class="btn" type="button" data-act="more10">+10초</button><button class="btn '+(st===6?'pri':'ver')+'" type="button" data-act="fwd">'+(st===6?(R.ui+1<R.units.length?'다음 '+(R.mode==='sent'?'문장':'구절'):'마치기'):'다 읽었습니다')+'</button>';
+else if(st===4)btns=back+'<span class="sp"></span><button class="btn ver" type="button" data-act="fwd">암송 끝 · 확인 듣기</button>';
+else if(st===5)btns=back+'<button class="btn ghost" type="button" data-act="restart">'+IC.again+'다시 듣기</button><span class="sp"></span><button class="btn pri" type="button" data-act="fwd">기록하고 따라 읽기</button>';
+else btns=back+'<span class="sp"></span><button class="btn pri" type="button" data-act="fwd">'+(st===6?(R.ui+1<R.units.length?'다음 '+(R.mode==='sent'?'문장':'구절'):'마치기'):'다음 단계')+'</button>';
+c.innerHTML='<p class="ins'+(me?' me':'')+'"><b>'+'①②③④⑤⑥'[st-1]+' '+STEPS[st].k+'</b> · '+ins+'</p><div class="row">'+btns+'</div>'+(ph==='timer'?'<div class="prog"><i id="tbar"></i></div>':'');
+if(ph==='timer')paintTimer();
+renderTrack();
+}
+function sumHTML(){
+const x=S.sum,stuck=x.stuck.filter(p=>PHM[p]);
+const nMore=stuck.filter(p=>cls(p)==='more').length,nMost=stuck.filter(p=>cls(p)==='most').length,nOk=stuck.filter(p=>cls(p)==='ok').length;
+const allMore=listOf('more').length,allMost=listOf('most').length;
+return'<div class="sum"><div class="ch"><span class="sid">학습을 마쳤습니다</span><span class="pos">'+esc(x.lab||'')+' · '+(+x.min||0)+'분</span></div>'+
+'<div class="figs"><div class="fig1"><b>'+(+x.n||0)+'</b><span>암송한 구절</span></div><div class="fig1"><b>'+stuck.length+'</b><span>막힌 구절</span></div><div class="fig1 more"><b>'+nMore+'</b><span>More에 있음</span></div><div class="fig1 most"><b>'+nMost+'</b><span>Most에 있음</span></div></div>'+
+(stuck.length?'<div class="txt" style="font-size:20px">'+stuck.map(p=>'<span class="ph '+cls(p)+'">'+dokHTML(PHM[p])+'</span>').join(' ')+'</div>':'<p class="lead">막힌 구절 없이 마쳤습니다.</p>')+
+(nOk?'<p class="lead">이번에 확보로 옮겨진 구절 '+nOk+'개가 있습니다.</p>':'')+
+'<div class="row">'+(allMore?'<button class="btn" type="button" data-act="go-more" style="background:var(--more);color:var(--more-ink);border-color:transparent">More 추가 학습 '+allMore+'</button>':'')+(allMost?'<button class="btn" type="button" data-act="go-most" style="background:var(--most);color:var(--most-ink);border-color:transparent">Most 추가 학습 '+allMost+'</button>':'')+(['sent','full','jump'].includes(x.mode)?'<button class="btn" type="button" data-act="again">'+IC.again+'같은 범위 다시</button>':'')+'<span class="sp"></span><button class="btn ghost" type="button" data-act="close-sum">닫기</button></div></div>';
+}
+
+/* ───────── More · Most ───────── */
+function renderList(kind){
+const el=$('#v-'+kind),ids=listOf(kind),okIds=PH.filter(p=>cls(p.pid)==='ok').map(p=>p.pid);
+const lead=kind==='more'?'한 번 막힌 구절입니다. 추가 학습은 앞 구절에 이어서 가린 구절을 외우는 6단계로 진행합니다. 다시 막히면 Most로 옮겨지고, 2회 연속 막힘 없이 외우면 확보로 옮겨집니다.':'두 번 이상 막힌 구절입니다. 추가 학습에서는 앞 구절을 소리로만 들려 주고 이어서 외우게 합니다. 3회 연속 막힘 없이 외워야 확보로 옮겨집니다.';
+let html='<p class="lead">'+lead+'</p>';
+if(!ids.length)html+='<div class="empty">'+(kind==='more'?'아직 More 구절이 없습니다. 학습 탭에서 암송하다가 도움말을 열거나 틀림을 표시한 구절이 여기에 모입니다.':'아직 Most 구절이 없습니다. More 구절에서 다시 막히면 여기로 옮겨집니다.')+'</div>';
+else html+='<div class="row" style="margin-bottom:14px"><button class="btn '+(kind==='more'?'':'')+'" type="button" data-act="run-'+kind+'" style="background:var(--'+kind+');color:var(--'+kind+'-ink);border-color:transparent">'+IC.play+(kind==='more'?'More':'Most')+' 추가 학습 '+ids.length+'구절</button><button class="btn" type="button" data-act="sents-'+kind+'">이 구절이 든 문장 '+new Set(ids.map(p=>PHM[p].si)).size+'개를 문장마다로</button></div><div class="list">'+ids.map(itemHTML).join('')+'</div>';
+if(kind==='most'||kind==='more'){
+const mine=okIds.filter(p=>(S.rec[p].n>=2)===(kind==='most'));
+if(mine.length)html+='<details class="ok"><summary>확보한 구절 '+mine.length+'개</summary><div class="list">'+mine.map(itemHTML).join('')+'</div></details>';
+}
+el.innerHTML=html;
+}
+function itemHTML(pid){
+const p=PHM[pid],r=S.rec[pid],s=SENTS[p.si],pv=PH[p.gi-1],nx=PH[p.gi+1],k=cls(pid);
+const meta=SECS[s.sec].id+' · 문장 '+nth(p.si)+' · 막힘 '+r.n+'회 · '+(k==='ok'?'확보':'연속 통과 '+r.c+'/'+need(r))+(r.h?' · 최근 도움말 '+r.h+'단계':'');
+return'<div class="item"><div><div class="ctx">'+(pv&&pv.si===p.si?'<span class="ph dim">'+dokHTML(pv)+'</span> ':'')+'<span class="ph '+k+'">'+dokHTML(p)+'</span>'+(nx&&nx.si===p.si?' <span class="ph dim">'+dokHTML(nx)+'</span>':'')+'</div><div class="mean">'+esc(p.mean)+'</div><div class="meta">'+meta+'</div></div><div class="acts"><button class="mini" type="button" data-act="say" data-pid="'+pid+'">'+'듣기</button>'+(k==='ok'?'<button class="mini" type="button" data-act="unok" data-pid="'+pid+'">되돌리기</button>':'<button class="mini" type="button" data-act="ok" data-pid="'+pid+'">확보로</button>')+'</div></div>';
+}
+
+/* ───────── 대본 (Heuristic Process 방식) ───────── */
+const SC={tok:0,si:-1,chain:false,hi:null};
+const LP={playing:false,rep:0,hi:null};
+function renderScript(){
+$('#sc-hide').setAttribute('aria-pressed',UI.scHide);$('#sc-hide').textContent=UI.scHide?'대본 보이기':'대본 가리기';
+$('#sc-won').setAttribute('aria-pressed',UI.scWon);$('#sc-hs').setAttribute('aria-pressed',UI.scHs);
+$('#sc-from').value=UI.scFrom;
+$('#sc').classList.toggle('hide',UI.scHide);
+$$('#sc-unit button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.u===UI.scUnit));
+$('#sc').classList.toggle('uph',UI.scUnit==='ph');
+$('#sc-lead').textContent=(UI.scUnit==='ph'?'구절을 누르면 그 구절만 읽습니다. 한 문장에서 놓친 부분만 다시 들을 때 쓰세요. ':'문장을 누르면 그 문장만 읽습니다. ')+'대본을 가려도 회색 막대를 누르면 들을 수 있습니다. 노란 표시는 More, 분홍 표시는 Most 구절입니다.';
+scBtn();
+let html='',last=-1;
+for(const s of SENTS){
+if(s.sec!==last){if(last>=0)html+='</div>';last=s.sec;html+='<div id="sc-'+SECS[s.sec].id+'"><h3><span class="sid">'+SECS[s.sec].id+'</span>'+esc(SECS[s.sec].title)+'</h3>';}
+html+='<button type="button" class="sc-s'+(SC.si===s.si?' playing':'')+'" data-act="sc-say" data-si="'+s.si+'" aria-label="'+SECS[s.sec].id+' 문장 '+nth(s.si)+' 듣기">'+s.pids.map(pid=>'<span class="ph '+cls(pid)+'" data-pid="'+pid+'">'+dokHTML(PHM[pid])+'</span>').join(' ')+(UI.scWon?'<span class="won" style="display:block">'+s.pids.map(pid=>wonHTML(PHM[pid])).join(' &nbsp;')+'</span>':'')+(UI.scHs?'<span class="note" style="display:block"><b>해석</b> '+esc(s.hs)+'</span>':'')+'</button>';
+}
+$('#sc').innerHTML=html+'</div>';
+LP.hi=null;lpMarkSel();renderLoopBar();
+if(SC.pid){const el=$('#sc [data-pid="'+SC.pid+'"]');if(el){el.classList.add('cur');SC.hi=el;}}
+}
+function scBtn(){$('#sc-all').innerHTML=SC.chain?IC.pause+'전체 듣기 멈춤':IC.play+'전체 듣기';}
+function scStop(){if(SC.si<0&&!SC.chain&&!LP.playing&&!SC.pid)return;SC.tok++;SC.chain=false;SC.pid=null;stopTTS();scMark(-1);lpHalt();scBtn();}
+function scMark(si){
+const old=$('#sc .sc-s.playing');if(old)old.classList.remove('playing');
+if(SC.hi){SC.hi.classList.remove('cur');SC.hi=null;}
+SC.si=si;
+if(si<0)return;
+const el=$('#sc .sc-s[data-si="'+si+'"]');
+if(el){el.classList.add('playing');const r=el.getBoundingClientRect();if(r.top<80||r.bottom>window.innerHeight-40)el.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
+}
+async function scSay(si,chain){
+if(S.run&&P.phase!=='idle'&&P.phase!=='paused')pause();
+lpHalt();SC.pid=null;
+const tok=++SC.tok;SC.chain=chain;scBtn();
+for(let i=si;i<SENTS.length;i++){
+scMark(i);
+const pids=SENTS[i].pids;
+let res=await play(linesOf(pids),k=>{if(tok!==SC.tok)return;if(SC.hi)SC.hi.classList.remove('cur');SC.hi=$('#sc .sc-s[data-si="'+i+'"] [data-pid="'+pids[k]+'"]');if(SC.hi)SC.hi.classList.add('cur');});
+if(res==='retry')res=await play(linesOf(pids),()=>{});
+if(tok!==SC.tok)return;
+if(res!=='done'||!SC.chain){if(res&&res.error)toast('음성을 재생하지 못했습니다('+res.error+').');break;}
+await sleep(350);
+if(tok!==SC.tok)return;
+}
+if(tok===SC.tok){SC.chain=false;scMark(-1);scBtn();}
+}
+/* 대본에서 구절 하나만 듣기 */
+async function scSayPh(pid){
+if(S.run&&P.phase!=='idle'&&P.phase!=='paused')pause();
+scStop();
+const tok=++SC.tok;SC.pid=pid;
+const el=$('#sc [data-pid="'+pid+'"]');if(el){el.classList.add('cur');SC.hi=el;}
+let res=await play(linesOf([pid]),()=>{});
+if(res==='retry')res=await play(linesOf([pid]),()=>{});
+if(tok!==SC.tok)return;
+if(res&&res.error)toast('음성을 재생하지 못했습니다('+res.error+').');
+SC.pid=null;if(SC.hi){SC.hi.classList.remove('cur');SC.hi=null;}
+}
+async function sayPid(pid){
+if(S.run&&P.phase!=='idle'&&P.phase!=='paused')pause();
+scStop();
+const p=PHM[pid],ids=[PH[p.gi-1],p,PH[p.gi+1]].filter(x=>x&&x.si===p.si).map(x=>x.pid);
+const r=await play(linesOf(ids),()=>{});
+if(r==='retry')await play(linesOf(ids),()=>{});
+}
+
+/* ───────── 구간 반복: 첫 구절과 끝 구절을 눌러 그 사이를 반복 ───────── */
+const LP_GAP=800;
+function lpSel(){const A=UI.lpA&&PHM[UI.lpA]||null,B=A&&UI.lpB&&PHM[UI.lpB]||null;return{A,B};}
+const lpName=p=>esc(SENTS[p.si].id)+'의 '+(p.k+1)+'번째';
+function renderLoopBar(){
+const bar=$('#lpbar');
+$('#sc-loop').setAttribute('aria-pressed',UI.lp);
+bar.hidden=!UI.lp;
+if(!UI.lp)return;
+const{A,B}=lpSel(),N=+UI.lpN||0;
+let info;
+if(!A)info='반복할 구간의 첫 구절을 누르세요.';
+else if(!B)info='<b>'+lpName(A)+' 구절부터</b> · 끝 구절을 누르세요. 같은 구절을 한 번 더 누르면 그 구절만 반복합니다.';
+else info='<b>'+(A===B?lpName(A)+' 구절':A.si===B.si?esc(SENTS[A.si].id)+'의 '+(A.k+1)+'~'+(B.k+1)+'번째 구절':lpName(A)+' 구절 ~ '+lpName(B)+' 구절')+'</b> · '+(B.gi-A.gi+1)+'구절'+(LP.playing?' · '+LP.rep+(N?'/'+N:'')+'회째':'');
+$('#lpinfo').innerHTML=info;
+$('#lpn').value=String(N);
+const g=$('#lpgo');g.disabled=!B;g.textContent=LP.playing?'멈춤':'반복 재생';
+$('#lpclr').disabled=!A;
+}
+function lpMarkSel(){
+$$('#sc .ph.lsel,#sc .ph.la').forEach(el=>el.classList.remove('lsel','la'));
+if(!UI.lp)return;
+const{A,B}=lpSel();
+if(A&&!B){const el=$('#sc [data-pid="'+A.pid+'"]');if(el)el.classList.add('la');}
+else if(B)for(let g=A.gi;g<=B.gi;g++){const el=$('#sc [data-pid="'+PH[g].pid+'"]');if(el)el.classList.add('lsel');}
+}
+function lpHi(pid){
+if(LP.hi){LP.hi.classList.remove('lcur');LP.hi=null;}
+if(!pid)return;
+const el=$('#sc [data-pid="'+pid+'"]');if(!el)return;
+el.classList.add('lcur');LP.hi=el;
+const r=el.getBoundingClientRect(),tb=$('.sctool').getBoundingClientRect().bottom;
+if(r.height&&(r.top<tb+8||r.bottom>window.innerHeight-24))el.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+}
+function lpHalt(){if(!LP.playing&&!LP.hi)return;LP.playing=false;LP.rep=0;lpHi(null);renderLoopBar();}
+function lpPick(pid){
+if(!PHM[pid])return;
+scStop();
+const{A,B}=lpSel();
+if(!A||B){UI.lpA=pid;UI.lpB=null;}
+else{let a=A,b=PHM[pid];if(b.gi<a.gi)[a,b]=[b,a];UI.lpA=a.pid;UI.lpB=b.pid;}
+saveUI();lpMarkSel();renderLoopBar();
+if(UI.lpB)lpPlay();
+}
+async function lpPlay(){
+const{A,B}=lpSel();if(!B)return;
+if(S.run&&P.phase!=='idle'&&P.phase!=='paused')pause();
+scStop();
+const pids=PH.slice(A.gi,B.gi+1).map(p=>p.pid),tok=++SC.tok;
+LP.playing=true;LP.rep=0;
+for(;;){
+const N=+UI.lpN||0;
+if(tok!==SC.tok||(N&&LP.rep>=N))break;
+LP.rep++;renderLoopBar();
+let res=await playSeq(pids,0,i=>{if(tok===SC.tok)lpHi(pids[i]);},()=>tok===SC.tok);
+if(tok!==SC.tok)return;
+if(res!=='done'){if(res&&res.error)toast('음성을 재생하지 못했습니다('+res.error+').');break;}
+const N2=+UI.lpN||0;
+if(!N2||LP.rep<N2){lpHi(null);await sleep(LP_GAP);}
+}
+if(tok===SC.tok){LP.playing=false;LP.rep=0;lpHi(null);renderLoopBar();}
+}
+
+/* ───────── 기록 · 설정 ───────── */
+function renderLog(){
+const el=$('#v-log');
+const nMore=listOf('more').length,nMost=listOf('most').length,nOk=listOf('ok').length;
+const sessions=S.hist.length,mins=S.hist.reduce((a,h)=>a+(+h.min||0),0);
+let map='';
+for(const s of SECS){let m=0,M=0;for(let si=s.first;si<=s.last;si++)for(const pid of SENTS[si].pids){const k=cls(pid);if(k==='more')m++;else if(k==='most')M++;}
+map+='<button type="button" class="'+(M?'l2':m?'l1':'')+'" data-act="sec" data-sec="'+s.i+'" title="'+esc(s.title)+'"><span>'+s.id+'</span><small>'+(M||m?(M?'Most '+M:'')+(M&&m?' · ':'')+(m?'More '+m:''):secLen(s.i)+'문장')+'</small></button>';}
+const rows=S.hist.slice().reverse().slice(0,40).map(h=>{const d=new Date(+h.t||0);return'<tr><td>'+(d.getMonth()+1)+'/'+d.getDate()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+'</td><td>'+esc(h.lab||'')+'</td><td class="n">'+(+h.n||0)+'</td><td class="n">'+(+h.s||0)+'</td><td class="n">'+(+h.min||0)+'분</td></tr>';}).join('');
+const vs=TTS.voices;
+el.innerHTML='<h2>지금까지</h2><div class="figs"><div class="fig1 more"><b>'+nMore+'</b><span>More 구절</span></div><div class="fig1 most"><b>'+nMost+'</b><span>Most 구절</span></div><div class="fig1"><b>'+nOk+'</b><span>확보한 구절</span></div><div class="fig1"><b>'+sessions+'</b><span>번 학습 · 모두 '+mins+'분</span></div></div>'+
+'<h2>절별 막힘</h2><p class="lead">절을 누르면 학습 탭의 범위가 그 절로 바뀝니다.</p><div class="map">'+map+'</div>'+
+'<h2>학습 기록</h2>'+(rows?'<div class="scroll"><table class="tbl"><thead><tr><th>날짜</th><th>학습</th><th class="n">암송한 구절</th><th class="n">막힘</th><th class="n">시간</th></tr></thead><tbody>'+rows+'</tbody></table></div>':'<div class="empty">아직 마친 학습이 없습니다.</div>')+
+'<h2>설정</h2><div class="set">'+
+'<label>음성 엔진<select id="s-eng"><option value="auto">자동 (녹음 음성 우선)</option><option value="rec"'+(TTS.rec?'':' disabled')+'>녹음 음성</option><option value="claude"'+(TTS.claude?'':' disabled')+'>Claude 음성</option><option value="web"'+(TTS.webOK?'':' disabled')+'>기기 음성</option></select></label>'+
+'<label>Claude 목소리<select id="s-voice"'+(TTS.claude?'':' disabled')+'><option value="buttery">buttery (기본)</option><option value="airy">airy</option><option value="glassy">glassy</option><option value="rounded">rounded</option></select></label>'+
+'<label>기기 목소리<select id="s-wv"'+(vs.length?'':' disabled')+'>'+(vs.length?vs.map(v=>'<option value="'+esc(v.name)+'">'+esc(v.name)+'</option>').join(''):'<option>'+(TTS.webOK?'기기 기본 한국어 목소리':'한국어 목소리 없음')+'</option>')+'</select></label>'+
+'<label>따라 읽기 시간<select id="s-follow"><option value="1">음성 길이와 같게</option><option value="1.3">음성 길이의 1.3배</option><option value="1.6">음성 길이의 1.6배</option><option value="2">음성 길이의 2배</option></select></label>'+
+'<label class="inl"><input type="checkbox" id="s-auto"'+(S.set.auto?' checked':'')+'> 따라 읽기 시간이 끝나면 자동으로 넘어가기</label>'+
+'</div><p class="sync" id="syncline">'+syncText()+'</p>'+
+'<p class="sync">음성: '+(TTS.rec?'녹음 음성 '+PH.length+'구절'+(TTS.recInfo?' ('+esc(TTS.recInfo)+')':''):'녹음 음성 없음')+' · '+(TTS.claude?'Claude 음성 사용 가능':'Claude 음성은 이 화면에서 쓸 수 없음')+' · '+(TTS.webOK?(vs.length?'기기 한국어 음성 '+vs.length+'개':'기기 음성 사용 가능(목록 없음)'):'기기 한국어 음성 없음')+'</p><div class="row"><button class="btn" type="button" data-act="vtest">'+IC.spk+'소리 확인</button></div>'+
+'<div class="row" style="margin-top:8px"><button class="btn" type="button" data-act="reset">기록 초기화</button></div>';
+$('#s-eng').value=S.set.eng;$('#s-voice').value=S.set.voice;$('#s-follow').value=String(S.set.follow);
+if(vs.length){const w=webVoice();if(w)$('#s-wv').value=w.name;}
+}
+
+/* ───────── 공통 ───────── */
+let toastT=0;
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),3800);}
+function ask(m){return new Promise(res=>{const d=$('#dlg');$('#dlg-m').textContent=m;d.hidden=false;$('#dlg-y').focus();const done=v=>{d.hidden=true;$('#dlg-y').onclick=$('#dlg-n').onclick=null;res(v);};$('#dlg-y').onclick=()=>done(true);$('#dlg-n').onclick=()=>done(false);});}
+function renderCounts(){$('#n-more').textContent=listOf('more').length;$('#n-most').textContent=listOf('most').length;}
+function renderRate(){$$('#rate button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.r===+S.set.rate));}
+function setTab(t){
+UI.tab=t;saveUI();
+$$('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));
+for(const k of['learn','more','most','script','log'])$('#v-'+k).hidden=k!==t;
+if(t==='learn')renderLearn();else if(t==='more'||t==='most')renderList(t);else if(t==='script')renderScript();else renderLog();
+}
+function renderAll(){renderCounts();renderRate();renderVoice();setTab(UI.tab);}
+const opts=SECS.map(s=>'<option value="'+s.i+'">'+s.id+' '+esc(s.title)+'</option>').join('');
+$('#ra').innerHTML=opts;$('#rb').innerHTML=opts;$('#sc-from').innerHTML=opts;
+
+/* ───────── 이벤트 ───────── */
+document.addEventListener('click',async e=>{
+const tab=e.target.closest('.tabs button');
+if(tab){setTab(tab.dataset.tab);return;}
+const md=e.target.closest('#setup .mode');
+if(md){S.mode=md.dataset.mode;S.sum=null;save(false);renderLearn();return;}
+const rb=e.target.closest('#rate button');
+if(rb){S.set.rate=+rb.dataset.r;save(true);renderRate();if(TTS.kind==='rec'){try{AUD.defaultPlaybackRate=S.set.rate;AUD.playbackRate=S.set.rate;}catch(x){}}else if(TTS.kind==='claude'&&TTS.claude&&TTS.claude.setRate){try{TTS.claude.setRate(S.set.rate);}catch(x){}}else if(S.run&&P.phase==='tts'){pause();go();}return;}
+const sb=e.target.closest('[data-step]');
+if(sb&&S.run){step(+sb.dataset.step);return;}
+const a=e.target.closest('[data-act]');
+if(!a)return;
+const act=a.dataset.act,pid=a.dataset.pid,R=S.run;
+switch(act){
+case'start':{const r=newRun(S.mode,{a:S.a,b:S.b});if(!r.units.length){toast('범위가 짧아 건너뛸 수 없습니다. 범위를 두 문장 이상으로 넓혀 주세요.');break;}startRun(r);break;}
+case'resume':go();break;
+case'restart':P.pos=0;P.left=0;R.cued=false;P.tok++;clearInterval(P.timer);stopTTS();go();break;
+case'pause':pause();break;
+case'fwd':if(R.step===lastStep(R))nextUnit();else step(R.step+1);break;
+case'back':step(R.step-1);break;
+case'more10':P.left+=10;P.dur+=10;paintTimer();break;
+case'nu':nextUnit();break;
+case'pu':prevUnit();break;
+case'end':{pause();if(await ask('지금까지 외운 결과는 기록하고 학습을 끝낼까요?'))finish();else renderCtrl();break;}
+case'hint':hint(pid);break;
+case'mark':toggleMark(pid);break;
+case'cue':playCue(pid);break;
+case'jcue':{if(!R||R.mode!=='jump')break;if(R.step===1){P.pos=0;P.tok++;stopTTS();go();break;}play(linesOf(SENTS[unitOf(R).c].pids),()=>{});break;}
+case'won':S.set.won=!S.set.won;save(true);renderLearn();break;
+case'hs':S.set.hs=!S.set.hs;save(true);renderLearn();break;
+case'go-more':startRun(newRun('more',{pids:listOf('more')}));break;
+case'go-most':startRun(newRun('most',{pids:listOf('most')}));break;
+case'run-more':case'run-most':{const k=act.slice(4),ids=listOf(k);if(ids.length)startRun(newRun(k,{pids:ids}));break;}
+case'sents-more':case'sents-most':{const ids=listOf(act.slice(6)),sis=[...new Set(ids.map(p=>PHM[p].si))].sort((x,y)=>x-y);if(!sis.length)break;const r=newRun('sent',{a:0,b:0});r.units=sis.map(si=>({type:'sent',si}));r.label='문장마다 · '+(act==='sents-more'?'More':'Most')+' 구절이 든 문장';startRun(r);break;}
+case'again':{const x=S.sum;if(!x)break;const r=newRun(x.mode,{a:x.a!=null?x.a:S.a,b:x.b!=null?x.b:S.b});if(Array.isArray(x.units)&&x.units.length&&x.units.every(u=>u&&(u.type==='sent'?!!SENTS[u.si]:u.type==='full'&&!!SECS[u.a]&&!!SECS[u.b]))){r.units=x.units;r.label=x.lab||r.label;}if(!r.units.length){toast('범위가 짧아 건너뛸 수 없습니다. 범위를 두 문장 이상으로 넓혀 주세요.');break;}startRun(r);break;}
+case'close-sum':S.sum=null;save(false);renderLearn();break;
+case'say':sayPid(pid);break;
+case'ok':if(S.rec[pid]){S.rec[pid].ok=true;S.rec[pid].t=Date.now();save(true);renderCounts();renderList(UI.tab);}break;
+case'unok':if(S.rec[pid]){S.rec[pid].ok=false;S.rec[pid].c=0;S.rec[pid].t=Date.now();save(true);renderCounts();renderList(UI.tab);}break;
+case'sc-say':{if(UI.lp){const ph=e.target.closest('[data-pid]');if(ph)lpPick(ph.dataset.pid);else toast('반복할 구절을 눌러 주세요.');break;}if(UI.scUnit==='ph'){const ph=e.target.closest('[data-pid]');if(ph){if(SC.pid===ph.dataset.pid)scStop();else scSayPh(ph.dataset.pid);break;}}const si=+a.dataset.si;if(SC.si===si&&!SC.chain){scStop();break;}scSay(si,false);break;}
+case'sec':{if(S.run){toast('진행 중인 학습을 끝낸 뒤에 범위를 바꿀 수 있습니다.');break;}S.a=S.b=+a.dataset.sec;S.sum=null;save(false);setTab('learn');break;}
+case'vtest':soundTest();break;
+case'vclose':$('#vhelp').hidden=true;break;
+case'reset':{if(await ask('More·Most·확보 기록과 학습 기록을 모두 지울까요? 되돌릴 수 없습니다.')){stopAll();S.rec={};S.hist=[];S.run=null;S.sum=null;P.phase='idle';save(true);renderAll();toast('기록을 지웠습니다.');}break;}
+}
+});
+$('#vpill').addEventListener('click',()=>{soundTest();});
+$('#ra').addEventListener('change',e=>{S.a=+e.target.value;if(S.b<S.a)S.b=S.a;S.sum=null;save(false);renderLearn();});
+$('#rb').addEventListener('change',e=>{S.b=+e.target.value;if(S.b<S.a)S.a=S.b;S.sum=null;save(false);renderLearn();});
+$('#rall').addEventListener('click',()=>{S.a=0;S.b=SECS.length-1;S.sum=null;save(false);renderLearn();});
+$('#sc-all').addEventListener('click',()=>{if(SC.chain){scStop();return;}scSay(SECS[UI.scFrom].first,true);});
+$('#sc-from').addEventListener('change',e=>{UI.scFrom=+e.target.value;saveUI();const t=$('#sc-'+SECS[UI.scFrom].id);if(t)t.scrollIntoView({block:'start'});});
+$('#sc-hide').addEventListener('click',()=>{UI.scHide=!UI.scHide;saveUI();renderScript();});
+$('#sc-won').addEventListener('click',()=>{UI.scWon=!UI.scWon;saveUI();renderScript();});
+$('#sc-hs').addEventListener('click',()=>{UI.scHs=!UI.scHs;saveUI();renderScript();});
+$('#sc-unit').addEventListener('click',e=>{const b=e.target.closest('button[data-u]');if(!b||b.dataset.u===UI.scUnit)return;UI.scUnit=b.dataset.u;saveUI();scStop();renderScript();});
+$('#sc-loop').addEventListener('click',()=>{UI.lp=!UI.lp;if(!UI.lp)scStop();saveUI();lpMarkSel();renderLoopBar();});
+$('#lpgo').addEventListener('click',()=>{if(LP.playing){scStop();return;}lpPlay();});
+$('#lpclr').addEventListener('click',()=>{scStop();UI.lpA=UI.lpB=null;saveUI();lpMarkSel();renderLoopBar();});
+document.addEventListener('change',e=>{
+const t=e.target;
+if(t.id==='s-eng'){S.set.eng=t.value;save(true);pickKind();renderLog();}
+else if(t.id==='s-voice'){S.set.voice=t.value;save(true);}
+else if(t.id==='s-wv'){S.set.webVoice=t.value;save(true);}
+else if(t.id==='s-follow'){S.set.follow=+t.value;save(true);}
+else if(t.id==='s-auto'){S.set.auto=t.checked;save(true);}
+else if(t.id==='jm'){S.set.jm=+t.value;save(true);renderLearn();}
+else if(t.id==='jk'){S.set.jk=+t.value;save(true);renderLearn();}
+else if(t.id==='lpn'){UI.lpN=+t.value;saveUI();renderLoopBar();}
+});
+document.addEventListener('keydown',e=>{
+if(e.target.closest&&e.target.closest('select,input,textarea,button'))return;
+if(UI.tab!=='learn'||!S.run||!$('#dlg').hidden)return;
+if(e.code==='Space'){e.preventDefault();if(P.phase==='tts'||P.phase==='timer')pause();else if(P.phase==='paused'||P.phase==='idle')go();else{if(S.run.step===lastStep(S.run))nextUnit();else step(S.run.step+1);}}
+else if(e.key==='ArrowRight'){e.preventDefault();if(S.run.step===lastStep(S.run))nextUnit();else step(S.run.step+1);}
+else if(e.key==='ArrowLeft'){e.preventDefault();step(S.run.step-1);}
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&S.run&&P.phase==='timer')pause();});
+
+/* ───────── 시작 ───────── */
+if(S.run)P.phase='paused';
+renderAll();
+initWeb();
+initRec();
+initClaudeTTS();
+initRemote();
+}
+</script>
+</body>
+</html>
